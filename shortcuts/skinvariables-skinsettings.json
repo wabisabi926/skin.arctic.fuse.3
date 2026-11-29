@@ -1101,7 +1101,19 @@
             "label2": "$VAR[Label_Setting_InfoTags_Style]",
             "onclick": [
                 {
-                    "action": "Skin.ToggleSetting(InfoTags.EnablePills)"
+                    "action": "Skin.SetString(InfoTags.Style,Pill)",
+                    "condition": "String.IsEmpty(Skin.String(InfoTags.Style))"
+                },
+                {
+                    "action": "Skin.SetString(InfoTags.Style,Text)",
+                    "condition": "Skin.String(InfoTags.Style,Pill)"
+                },
+                {
+                    "action": "Skin.Reset(InfoTags.Style)",
+                    "condition": "Skin.String(InfoTags.Style,Text)"
+                },
+                {
+                    "action": "RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=All,reserved=None,room=9,enable_item=)"
                 }
             ]
         },
@@ -1111,7 +1123,7 @@
             "group": "details_information",
             "onclick": [
                 {
-                    "action": "RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-types.json,use_rules=True)"
+                    "action": "ActivateWindow(1163)"
                 }
             ]
         },

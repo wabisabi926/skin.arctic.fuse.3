@@ -78,7 +78,6 @@
                             <height>80</height>
                             <top>-5</top>
                             <include condition="!Skin.HasSetting(Footer.DisableNowPlaying)">Furniture_Player</include>
-                            <include condition="Skin.HasSetting(Footer.EnableCodecs)">Furniture_Codecs</include>
                         </control>
                     </control>
                 </control>
@@ -135,7 +134,8 @@
             <align>right</align>
             <orientation>horizontal</orientation>
             <itemgap>20</itemgap>
-            <control type="image">
+            <include>Furniture_SlidesOver</include>
+            <visible>!Player.HasMedia | Skin.HasSetting(Footer.DisableNowPlaying)</visible>            <control type="image">
                 <width>300</width>
                 <height>80</height>
                 <aspectratio align="right">keep</aspectratio>
@@ -143,121 +143,6 @@
                 <centertop>50%</centertop>
             </control>
         </control>
-    </include>
-    <include name="Furniture_Codecs">
-        <param name="colordiffuse">white</param>
-        <param name="infolabel_videoresolution">ListItem.VideoResolution</param>
-        <param name="infolabel_videoaspect">ListItem.VideoAspect</param>
-        <param name="infolabel_videocodec">ListItem.VideoCodec</param>
-        <param name="infolabel_audiocodec">ListItem.AudioCodec</param>
-        <param name="infolabel_audiofeatures">ListItem.AudioFeatures</param>
-        <param name="infolabel_audiochannels">ListItem.AudioChannels</param>
-        <param name="align">right</param>
-        <param name="itemgap">20</param>
-        <definition>
-            <control type="grouplist">
-                <visible>!String.IsEmpty($PARAM[infolabel_videoresolution])</visible>
-                <orientation>horizontal</orientation>
-                <align>$PARAM[align]</align>
-                <itemgap>$PARAM[itemgap]</itemgap>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">$INFO[$PARAM[infolabel_videoresolution],flags/color/resolution/,.png]</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>66</width>
-                    <centertop>50%</centertop>
-                    <visible>!String.IsEmpty($PARAM[infolabel_videoresolution])</visible>
-                </control>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">$INFO[$PARAM[infolabel_videoaspect],flags/color/aspectratio/,.png]</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>71</width>
-                    <centertop>50%</centertop>
-                    <visible>!String.IsEmpty($PARAM[infolabel_videoaspect])</visible>
-                </control>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">flags/color/source/vp9.png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>71</width>
-                    <centertop>50%</centertop>
-                    <visible>String.StartsWith($PARAM[infolabel_videocodec],vp9)</visible>
-                </control>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">flags/color/source/av1.png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>71</width>
-                    <centertop>50%</centertop>
-                    <visible>String.StartsWith($PARAM[infolabel_videocodec],av1) | String.StartsWith($PARAM[infolabel_videocodec],av01)</visible>
-                </control>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">$INFO[$PARAM[infolabel_videocodec],flags/color/source/,.png]</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>71</width>
-                    <centertop>50%</centertop>
-                    <visible>!String.IsEmpty($PARAM[infolabel_videocodec]) + !String.StartsWith($PARAM[infolabel_videocodec],vp9) + !String.StartsWith($PARAM[infolabel_videocodec],av1) + !String.StartsWith($PARAM[infolabel_videocodec],av01)</visible>
-                </control>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">flags/color/audio/truehd.png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>71</width>
-                    <centertop>50%</centertop>
-                    <visible>String.StartsWith($PARAM[infolabel_audiocodec],truehd)</visible>
-                </control>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">flags/color/audio/eac3.png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>71</width>
-                    <centertop>50%</centertop>
-                    <visible>String.StartsWith($PARAM[infolabel_audiocodec],eac3)</visible>
-                </control>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">flags/color/audio/aac.png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>71</width>
-                    <centertop>50%</centertop>
-                    <visible>String.StartsWith($PARAM[infolabel_audiocodec],aac)</visible>
-                </control>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">$INFO[$PARAM[infolabel_audiocodec],flags/color/audio/,.png]</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>71</width>
-                    <centertop>50%</centertop>
-                    <visible>!String.IsEmpty($PARAM[infolabel_audiocodec]) + !String.StartsWith($PARAM[infolabel_audiocodec],truehd) + !String.StartsWith($PARAM[infolabel_audiocodec],eac3) + !String.StartsWith($PARAM[infolabel_audiocodec],aac)</visible>
-                </control>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">flags/color/audio/atmos.png</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>71</width>
-                    <centertop>50%</centertop>
-                    <visible>String.Contains($PARAM[infolabel_audiocodec],atmos)</visible>
-                </control>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">$INFO[$PARAM[infolabel_audiofeatures],flags/color/audio/,.png]</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>71</width>
-                    <centertop>50%</centertop>
-                    <visible>!String.IsEmpty($PARAM[infolabel_audiofeatures])</visible>
-                </control>
-                <control type="image">
-                    <texture background="true" colordiffuse="$PARAM[colordiffuse]">$INFO[$PARAM[infolabel_audiochannels],flags/color/channels/,.png]</texture>
-                    <aspectratio>keep</aspectratio>
-                    <height>48</height>
-                    <width>71</width>
-                    <centertop>50%</centertop>
-                    <visible>!String.IsEmpty($PARAM[infolabel_audiochannels])</visible>
-                </control>
-            </control>
-        </definition>
     </include>
 
     <include name="Furniture_Footer_Left">

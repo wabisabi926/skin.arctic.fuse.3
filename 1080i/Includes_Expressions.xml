@@ -5,6 +5,71 @@
 
     <expression name="Exp_StartUp_CustomImage">!String.IsEmpty(Skin.String(Startup.ImageFolder)) + !Skin.String(Startup.ImageFolder,special://skin/extras/backgrounds/launch/)</expression>
 
+    <!-- Kodi 22 Piers. Features such as $MAP[] are only used when it is running -->
+    <expression name="Exp_Kodi_IsPiers">String.StartsWith(System.BuildVersion,22)</expression>
+
+    <!-- Southern region country codes (two letters, or three on Windows).
+         Countries spanning the equator use their predominantly southern location.
+         Other or unknown regions use northern seasons. -->
+    <expression name="Exp_StartUp_SouthernHemisphere">
+        String.IsEqual(System.Locale(iso),AU) | String.IsEqual(System.Locale(iso),AUS) |
+        String.IsEqual(System.Locale(iso),NZ) | String.IsEqual(System.Locale(iso),NZL) |
+        String.IsEqual(System.Locale(iso),ZA) | String.IsEqual(System.Locale(iso),ZAF) |
+        String.IsEqual(System.Locale(iso),AR) | String.IsEqual(System.Locale(iso),ARG) |
+        String.IsEqual(System.Locale(iso),BO) | String.IsEqual(System.Locale(iso),BOL) |
+        String.IsEqual(System.Locale(iso),BR) | String.IsEqual(System.Locale(iso),BRA) |
+        String.IsEqual(System.Locale(iso),CL) | String.IsEqual(System.Locale(iso),CHL) |
+        String.IsEqual(System.Locale(iso),EC) | String.IsEqual(System.Locale(iso),ECU) |
+        String.IsEqual(System.Locale(iso),PE) | String.IsEqual(System.Locale(iso),PER) |
+        String.IsEqual(System.Locale(iso),PY) | String.IsEqual(System.Locale(iso),PRY) |
+        String.IsEqual(System.Locale(iso),UY) | String.IsEqual(System.Locale(iso),URY) |
+        String.IsEqual(System.Locale(iso),ID) | String.IsEqual(System.Locale(iso),IDN) |
+        String.IsEqual(System.Locale(iso),TL) | String.IsEqual(System.Locale(iso),TLS) |
+        String.IsEqual(System.Locale(iso),PG) | String.IsEqual(System.Locale(iso),PNG) |
+        String.IsEqual(System.Locale(iso),FJ) | String.IsEqual(System.Locale(iso),FJI) |
+        String.IsEqual(System.Locale(iso),SB) | String.IsEqual(System.Locale(iso),SLB) |
+        String.IsEqual(System.Locale(iso),VU) | String.IsEqual(System.Locale(iso),VUT) |
+        String.IsEqual(System.Locale(iso),NC) | String.IsEqual(System.Locale(iso),NCL) |
+        String.IsEqual(System.Locale(iso),PF) | String.IsEqual(System.Locale(iso),PYF) |
+        String.IsEqual(System.Locale(iso),WS) | String.IsEqual(System.Locale(iso),WSM) |
+        String.IsEqual(System.Locale(iso),AS) | String.IsEqual(System.Locale(iso),ASM) |
+        String.IsEqual(System.Locale(iso),TO) | String.IsEqual(System.Locale(iso),TON) |
+        String.IsEqual(System.Locale(iso),TV) | String.IsEqual(System.Locale(iso),TUV) |
+        String.IsEqual(System.Locale(iso),NR) | String.IsEqual(System.Locale(iso),NRU) |
+        String.IsEqual(System.Locale(iso),CK) | String.IsEqual(System.Locale(iso),COK) |
+        String.IsEqual(System.Locale(iso),NU) | String.IsEqual(System.Locale(iso),NIU) |
+        String.IsEqual(System.Locale(iso),TK) | String.IsEqual(System.Locale(iso),TKL) |
+        String.IsEqual(System.Locale(iso),NF) | String.IsEqual(System.Locale(iso),NFK) |
+        String.IsEqual(System.Locale(iso),AO) | String.IsEqual(System.Locale(iso),AGO) |
+        String.IsEqual(System.Locale(iso),BW) | String.IsEqual(System.Locale(iso),BWA) |
+        String.IsEqual(System.Locale(iso),BI) | String.IsEqual(System.Locale(iso),BDI) |
+        String.IsEqual(System.Locale(iso),CG) | String.IsEqual(System.Locale(iso),COG) |
+        String.IsEqual(System.Locale(iso),CD) | String.IsEqual(System.Locale(iso),COD) |
+        String.IsEqual(System.Locale(iso),GA) | String.IsEqual(System.Locale(iso),GAB) |
+        String.IsEqual(System.Locale(iso),KM) | String.IsEqual(System.Locale(iso),COM) |
+        String.IsEqual(System.Locale(iso),LS) | String.IsEqual(System.Locale(iso),LSO) |
+        String.IsEqual(System.Locale(iso),MG) | String.IsEqual(System.Locale(iso),MDG) |
+        String.IsEqual(System.Locale(iso),MW) | String.IsEqual(System.Locale(iso),MWI) |
+        String.IsEqual(System.Locale(iso),MU) | String.IsEqual(System.Locale(iso),MUS) |
+        String.IsEqual(System.Locale(iso),MZ) | String.IsEqual(System.Locale(iso),MOZ) |
+        String.IsEqual(System.Locale(iso),NA) | String.IsEqual(System.Locale(iso),NAM) |
+        String.IsEqual(System.Locale(iso),RW) | String.IsEqual(System.Locale(iso),RWA) |
+        String.IsEqual(System.Locale(iso),SC) | String.IsEqual(System.Locale(iso),SYC) |
+        String.IsEqual(System.Locale(iso),SZ) | String.IsEqual(System.Locale(iso),SWZ) |
+        String.IsEqual(System.Locale(iso),TZ) | String.IsEqual(System.Locale(iso),TZA) |
+        String.IsEqual(System.Locale(iso),ZM) | String.IsEqual(System.Locale(iso),ZMB) |
+        String.IsEqual(System.Locale(iso),ZW) | String.IsEqual(System.Locale(iso),ZWE) |
+        String.IsEqual(System.Locale(iso),RE) | String.IsEqual(System.Locale(iso),REU) |
+        String.IsEqual(System.Locale(iso),YT) | String.IsEqual(System.Locale(iso),MYT) |
+        String.IsEqual(System.Locale(iso),CX) | String.IsEqual(System.Locale(iso),CXR) |
+        String.IsEqual(System.Locale(iso),CC) | String.IsEqual(System.Locale(iso),CCK) |
+        String.IsEqual(System.Locale(iso),FK) | String.IsEqual(System.Locale(iso),FLK) |
+        String.IsEqual(System.Locale(iso),GS) | String.IsEqual(System.Locale(iso),SGS) |
+        String.IsEqual(System.Locale(iso),HM) | String.IsEqual(System.Locale(iso),HMD) |
+        String.IsEqual(System.Locale(iso),BV) | String.IsEqual(System.Locale(iso),BVT) |
+        String.IsEqual(System.Locale(iso),AQ) | String.IsEqual(System.Locale(iso),ATA) |
+        String.IsEqual(System.Locale(iso),IO) | String.IsEqual(System.Locale(iso),IOT)
+    </expression>
 
     <!-- ========== -->
     <!-- TMDBHelper -->
@@ -132,7 +197,7 @@
     <expression name="Exp_BackgroundArtwork_IsSimple">[$EXP[Exp_PlainBackgroundWindows] | [Window.IsMedia + [[Window.IsVisible(DialogBusy.xml) + Integer.IsEqual(Container.NumItems,0)]]]]</expression>
 
     <expression name="Exp_Background_HasStylePack">
-        [[Skin.String(Background.Style,surrealist) | String.IsEmpty(Skin.String(Background.Style))] + System.AddonIsEnabled(resource.images.arctic.backgrounds.surrealist)] |
+        [Skin.String(Background.Style,surrealist) + System.AddonIsEnabled(resource.images.arctic.backgrounds.surrealist)] |
         [Skin.String(Background.Style,bauhaus) + System.AddonIsEnabled(resource.images.arctic.backgrounds.bauhaus)] |
         [Skin.String(Background.Style,expressionist) + System.AddonIsEnabled(resource.images.arctic.backgrounds.expressionist)] |
         [Skin.String(Background.Style,mosaic) + System.AddonIsEnabled(resource.images.arctic.backgrounds.mosaic)] |
@@ -209,18 +274,22 @@
     <expression name="Exp_DialogSlider_CentreScale">[$EXP[Exp_DialogSlider_Delay] | $EXP[Exp_DialogSlider_Sharpness] | $EXP[Exp_DialogSlider_VerticalShift]]</expression>
     <expression name="Exp_DialogSlider_LeftScale">[$EXP[Exp_DialogSlider_Adjustment] | $EXP[Exp_DialogSlider_NoiseReduction] | $EXP[Exp_DialogSlider_VolumeAmp] | $EXP[Exp_DialogSlider_ToneMap]]</expression>
     <expression name="Exp_DialogSlider_Ruler">[$EXP[Exp_DialogSlider_CentreScale] | $EXP[Exp_DialogSlider_Zoom] | $EXP[Exp_DialogSlider_LeftScale]]</expression>
-    <!-- Ruler major ticks: every ten steps on the 90px scales, every eight on the 72px scales, including the playback speed ruler (1149) -->
-    <expression name="Exp_DialogSlider_RulerDecimal">[$EXP[Exp_DialogSlider_CentreScale] | $EXP[Exp_DialogSlider_Zoom] | [Window.IsVisible(1149) + Player.TempoEnabled]]</expression>
-    <expression name="Exp_DialogSlider_RulerSpeed">[$EXP[Exp_DialogSlider_LeftScale] | [Window.IsVisible(1149) + !Player.TempoEnabled]]</expression>
+    <!-- Ruler major ticks: every ten steps on the 90px scales, every eight on the 72px scales, including the playback speed ruler (1149).
+         The speed ruler has no heading, so the heading scales are excluded there -->
+    <expression name="Exp_DialogSlider_RulerDecimal">[[!Window.IsVisible(1149) + [$EXP[Exp_DialogSlider_CentreScale] | $EXP[Exp_DialogSlider_Zoom]]] | [Window.IsVisible(1149) + Player.TempoEnabled]]</expression>
+    <expression name="Exp_DialogSlider_RulerSpeed">[[!Window.IsVisible(1149) + $EXP[Exp_DialogSlider_LeftScale]] | [Window.IsVisible(1149) + !Player.TempoEnabled]]</expression>
     <expression name="Exp_OSD_StreamRows">[Window.IsVisible(1146) | Window.IsVisible(1147) | Window.IsVisible(1148)]</expression>
     <expression name="Exp_DialogSelect_Standard">[!Window.IsActive(12015) + String.IsEmpty(Window(Home).Property(SkinViewtypes.DialogIsActive)) + ![Window.IsDialogTopMost(gamevideofilter) | Window.IsDialogTopMost(gamestretchmode) | Window.IsDialogTopMost(gamesaves) | Window.IsDialogTopMost(gamevideorotation) | Window.IsDialogTopMost(ingamesaves)]]</expression>
     <expression name="Exp_OSD_DialogSelect">[Window.IsVisible(fullscreenvideo) + Window.IsVisible(DialogSelect.xml) + $EXP[Exp_DialogSelect_Standard]]</expression>
     <expression name="Exp_OSD_DialogSubtitles">[Window.IsVisible(fullscreenvideo) + Window.IsVisible(DialogSubtitles.xml)]</expression>
     <expression name="Exp_DialogSubtitles_NoResults">Integer.IsEqual(Container(120).NumItems,0)</expression>
     <expression name="Exp_DialogSubtitles_HasPages">Integer.IsGreater(Container(120).NumPages,1)</expression>
-    <expression name="Exp_OSD_SpotlightList">[Window.IsVisible(DialogSettings.xml) | $EXP[Exp_OSD_StreamRows] | $EXP[Exp_OSD_DialogSelect] | $EXP[Exp_OSD_DialogSubtitles]]</expression>
-    <expression name="Exp_StreamRow_HasTags">[!String.IsEmpty(ListItem.Property(codec)) | !String.IsEmpty(ListItem.Property(tags)) | ListItem.Property(IsForced) | ListItem.Property(IsDefault) | ListItem.Property(IsOriginal) | !String.IsEmpty(ListItem.Property(IsImpaired))]</expression>
+    <!-- A spotlight dialog other than the topmost one is open, or one stream dialog is switching to another. A dialog opening is topmost, so it only finds the one it opens over.
+         Switching stream dialogs closes the old one first, so the placeholder buttons mark the switch instead -->
+    <expression name="Exp_OSD_SpotlightBelow">[[Window.IsVisible(DialogSettings.xml) + !Window.IsDialogTopMost(DialogSettings.xml)] | [Window.IsVisible(DialogPlayerProcessInfo.xml) + !Window.IsDialogTopMost(DialogPlayerProcessInfo.xml)] | [Window.IsVisible(1146) + !Window.IsDialogTopMost(1146)] | [Window.IsVisible(1147) + !Window.IsDialogTopMost(1147)] | [Window.IsVisible(1148) + !Window.IsDialogTopMost(1148)] | [$EXP[Exp_OSD_DialogSelect] + !Window.IsDialogTopMost(DialogSelect.xml)] | [$EXP[Exp_OSD_DialogSubtitles] + !Window.IsDialogTopMost(DialogSubtitles.xml)] | !String.IsEmpty(Window(Home).Property(OSD.StreamSwitch))]</expression>
+    <expression name="Exp_OSD_SpotlightList">[Window.IsVisible(DialogSettings.xml) | Window.IsVisible(DialogPlayerProcessInfo.xml) | $EXP[Exp_OSD_StreamRows] | $EXP[Exp_OSD_DialogSelect] | $EXP[Exp_OSD_DialogSubtitles]]</expression>
     <expression name="Exp_StreamRow_IsStream">!String.IsEmpty(ListItem.Property(isfolder))</expression>
+    <expression name="Exp_StreamRow_IsProcess">!String.IsEmpty(ListItem.Property(hint))</expression>
     <expression name="Exp_OSD_HideControls">[Window.IsActive(1140) | Window.IsActive(1141) | Window.IsActive(1142) | Window.IsActive(videobookmarks) | Window.IsActive(pvrosdguide) | Window.IsActive(pvrosdchannels) | Window.IsActive(script-upnext-stillwatching.xml) | Window.IsActive(script-upnext-upnext.xml) | Window.IsActive(script-jellyfin-skip.xml)]</expression>
 
     <!-- ==== -->

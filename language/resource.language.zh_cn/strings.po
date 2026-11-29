@@ -3642,8 +3642,8 @@ msgid "Adjust"
 msgstr "调整"
 
 msgctxt "#31881"
-msgid "Select whether the item details are shown as plain text or as pills."
-msgstr "选择项目详情以纯文本还是胶囊标签显示。"
+msgid "Select whether the item details are shown as flags with text, as pills with text, or as pills."
+msgstr "选择项目详情显示为带文字的旗标、带文字的胶囊标签，或仅胶囊标签。"
 
 msgctxt "#31882"
 msgid "Pill"
@@ -3895,6 +3895,18 @@ msgstr "信息行"
 msgctxt "#31939"
 msgid "of 10 units used"
 msgstr " / 10 个单位已使用"
+
+msgctxt "#31940"
+msgid "Process Info"
+msgstr "进程信息"
+
+msgctxt "#31941"
+msgid "Change"
+msgstr "切换"
+
+msgctxt "#31942"
+msgid "Flag"
+msgstr "旗标"
 
 msgctxt "#31980"
 msgid "Reticulating Splines"
