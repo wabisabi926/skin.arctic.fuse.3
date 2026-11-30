@@ -5,5 +5,7 @@
 </include>
 {combined_widget_paths}
 <include name="{includes_name}-onunload">
+    <!-- Empty onunload includes trigger a Kodi warning; noop keeps the include valid. -->
+    <onunload>noop</onunload>
     {combined_widget_unload}
 </include>
