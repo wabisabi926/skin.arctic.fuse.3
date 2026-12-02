@@ -3939,3 +3939,10 @@ msgstr ""
 msgctxt "#31980"
 msgid "Reticulating Splines"
 msgstr ""
+
+msgctxt "#31943"
+msgid "Rated"
+msgstr ""
+
+msgctxt "#31944"
+msgid "Runtime"
