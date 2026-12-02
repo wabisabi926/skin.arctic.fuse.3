@@ -3642,8 +3642,8 @@ msgid "Adjust"
 msgstr "调整"
 
 msgctxt "#31881"
-msgid "Select whether the item details are shown as plain text or as pills."
-msgstr "选择项目详情以纯文本还是胶囊标签显示。"
+msgid "Select whether the item details are shown as flags with text, as pills with text, or as pills."
+msgstr "选择项目详情显示为带文字的旗标、带文字的胶囊标签，或仅胶囊标签。"
 
 msgctxt "#31882"
 msgid "Pill"
@@ -3907,6 +3907,14 @@ msgstr "切换"
 msgctxt "#31942"
 msgid "Flag"
 msgstr "旗标"
+
+msgctxt "#31943"
+msgid "Rated"
+msgstr "分级"
+
+msgctxt "#31944"
+msgid "Runtime"
+msgstr "时长"
 
 msgctxt "#31980"
 msgid "Reticulating Splines"
