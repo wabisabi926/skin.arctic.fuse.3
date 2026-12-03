@@ -3857,12 +3857,12 @@ msgid "Browse action"
 msgstr "浏览操作"
 
 msgctxt "#31930"
-msgid "Choose what happens when a playable library item in this hub's widgets is clicked."
-msgstr "选择在此分类中心的小组件中点击可播放的媒体库项目时执行的操作。"
+msgid "Choose what happens when a playable library item in a widget is clicked."
+msgstr "选择点击小组件中可播放的媒体库项目时执行的操作。"
 
 msgctxt "#31931"
-msgid "Choose what happens when a library folder item, such as a show or album, in this hub's widgets is clicked."
-msgstr "选择在此分类中心的小组件中点击媒体库文件夹项目（如电视剧或专辑）时执行的操作。"
+msgid "Choose what happens when a library folder item, such as a show or album, in a widget is clicked."
+msgstr "选择点击小组件中的媒体库文件夹项目（如电视剧或专辑）时执行的操作。"
 
 msgctxt "#31932"
 msgid "Choose the shortcut, path, label, icon and submenu of this hub."
@@ -3871,18 +3871,6 @@ msgstr "选择此分类中心的快捷方式、路径、标签、图标与子菜
 msgctxt "#31933"
 msgid "Menu"
 msgstr "菜单"
-
-msgctxt "#31934"
-msgid "This hub"
-msgstr "此分类中心"
-
-msgctxt "#31935"
-msgid "All hubs"
-msgstr "所有分类中心"
-
-msgctxt "#31936"
-msgid "Use this action for this hub only or for all hubs?"
-msgstr "此操作仅用于此分类中心，还是用于所有分类中心？"
 
 msgctxt "#31937"
 msgid "Department"
