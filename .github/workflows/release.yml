@@ -1,6 +1,8 @@
 name: Build Kodi Addon Release
 
-# 版本号更新（addon.xml 变更）时自动打包并发布到 GitHub Releases。
+# CHANGELOG.md 出现变更时打包并发布到 GitHub Releases。
+# 版本号仍从 addon.xml 读取，但只有补齐对应版本段落（改 CHANGELOG.md）才触发，
+# 这样通过 GitHub 网页直接合并上游（仅改 addon.xml）不会触发必然失败的发版流程。
 # media/ 有散图时用 Kodi 22 TexturePacker V3 现场打包；只有 Textures.xbt 时直接复用。
 # 发布包内 media/ 仅保留 Textures.xbt。
 on:
@@ -8,7 +10,7 @@ on:
     branches:
       - douban-piers
     paths:
-      - addon.xml
+      - CHANGELOG.md
   workflow_dispatch:
     inputs:
       validate:
