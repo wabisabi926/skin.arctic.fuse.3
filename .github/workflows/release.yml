@@ -1,8 +1,8 @@
 name: Build Kodi Addon Release
 
-# CHANGELOG.md 出现变更时打包并发布到 GitHub Releases。
-# 版本号仍从 addon.xml 读取，但只有补齐对应版本段落（改 CHANGELOG.md）才触发，
-# 这样通过 GitHub 网页直接合并上游（仅改 addon.xml）不会触发必然失败的发版流程。
+# addon.xml 版本号变更时自动打包并发布到 GitHub Releases。
+# CHANGELOG.md 中有对应版本段落时优先作为发布正文；没有也不阻断打包，
+# 退化为 GitHub 自动生成的变更明细。
 # media/ 有散图时用 Kodi 22 TexturePacker V3 现场打包；只有 Textures.xbt 时直接复用。
 # 发布包内 media/ 仅保留 Textures.xbt。
 on:
@@ -10,7 +10,7 @@ on:
     branches:
       - douban-piers
     paths:
-      - CHANGELOG.md
+      - addon.xml
   workflow_dispatch:
     inputs:
       validate:
@@ -60,9 +60,18 @@ jobs:
           TAG="${{ steps.meta.outputs.tag }}"
           BODY="$RUNNER_TEMP/release-body.md"
 
-          # CHANGELOG.md is the single source of truth; fail early if the
-          # version section is missing so an empty release never ships.
-          python3 .github/scripts/extract_changelog.py "$VERSION" > "$BODY"
+          # Prefer CHANGELOG.md when it has a matching section, but never let a
+          # missing section block the build: fall back to generated notes.
+          if python3 .github/scripts/extract_changelog.py "$VERSION" > "$BODY" 2>"$RUNNER_TEMP/changelog-error.txt"; then
+            echo "=== changelog notes for ${VERSION} ==="
+          else
+            echo "::warning::CHANGELOG.md 缺少版本 ${VERSION} 段落，本次使用自动生成的发布说明。"
+            cat "$RUNNER_TEMP/changelog-error.txt" >&2 || true
+            {
+              printf '## %s\n\n' "$VERSION"
+              printf '本次未填写 CHANGELOG.md 对应段落，以下为自动生成的变更明细。\n'
+            } > "$BODY"
+          fi
 
           printf '\n\n---\n\n<details>\n<summary>完整提交与 PR 列表</summary>\n\n' >> "$BODY"
           if gh api "repos/${GITHUB_REPOSITORY}/releases/generate-notes" \
