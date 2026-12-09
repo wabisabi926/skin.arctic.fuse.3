@@ -3894,6 +3894,54 @@ msgctxt "#31944"
 msgid "Runtime"
 msgstr "时长"
 
+msgctxt "#31945"
+msgid "Lyrics add-on"
+msgstr "歌词插件"
+
+msgctxt "#31946"
+msgid "Choose the lyrics add-on that the lyrics button in the music OSD opens. When none is chosen, the button asks the first time."
+msgstr "选择音乐 OSD 中歌词按钮打开的歌词插件。未选择时，首次点击会进行询问。"
+
+msgctxt "#31947"
+msgid "Combined Wall Banner"
+msgstr "混合墙：横幅"
+
+msgctxt "#31948"
+msgid "A list of items beside the focused item's landscape artwork."
+msgstr "在聚焦项目的横版封面旁展示项目列表。"
+
+msgctxt "#31949"
+msgid "A list of items beside the focused item's poster."
+msgstr "在聚焦项目的海报旁展示项目列表。"
+
+msgctxt "#31950"
+msgid "A list of items below the details of the focused item, beside its landscape artwork."
+msgstr "在聚焦项目详情下方、横版封面旁展示项目列表。"
+
+msgctxt "#31951"
+msgid "A list of items below the details of the focused item, beside its landscape and poster artwork."
+msgstr "在聚焦项目详情下方、横版与海报封面旁展示项目列表。"
+
+msgctxt "#31952"
+msgid "A list of items with categories above them, beside the focused item's poster."
+msgstr "在聚焦项目的海报旁展示项目列表，类别置于项目上方。"
+
+msgctxt "#31953"
+msgid "Items show a small round thumbnail beside their label."
+msgstr "项目在标签旁显示小型圆形缩略图。"
+
+msgctxt "#31954"
+msgid "Items show landscape artwork with a short plot."
+msgstr "项目以横版封面展示，并附简短剧情。"
+
+msgctxt "#31955"
+msgid "Wall Expanded"
+msgstr "墙：展开"
+
+msgctxt "#31956"
+msgid "Combined Wall Expanded"
+msgstr "混合墙：展开"
+
 msgctxt "#31980"
 msgid "Reticulating Splines"
 msgstr "正在初始化"
