@@ -234,10 +234,12 @@
         </include>
     </include>
 
+    <!-- item: the listitem the preview draws, Container(id).ListItem for the static copy over the focused slot -->
     <include name="Layout_ViewType_Wireframe">
         <param name="selected">false</param>
         <param name="current">ListItem.IsSelected</param>
         <param name="preview">Wireframe_Preview</param>
+        <param name="item">ListItem</param>
         <definition>
             <control type="group">
                 <left>-740</left>
@@ -246,8 +248,9 @@
                     <include content="Dimension_Padding">
                         <param name="pad">20</param>
                     </include>
-                    <animation effect="fade" start="100" end="50" condition="![$PARAM[selected]]">Conditional</animation>
-                    <include>$PARAM[preview]</include>
+                    <include content="$PARAM[preview]">
+                        <param name="item">$PARAM[item]</param>
+                    </include>
                     <include content="Layout_ViewType_Selected" condition="$PARAM[selected]">
                         <param name="current">$PARAM[current]</param>
                     </include>
@@ -1303,13 +1306,15 @@
         <param name="progress">Progress</param>
         <param name="affix" />
         <param name="diffuse">diffuse/landscape_w249_h140.png</param>
+        <!-- Space right of the row; the expanded wall runs it into the next column's left margin to narrow the gap between its columns -->
+        <param name="pad_right">60</param>
         <definition>
             <control type="group">
                 <height>$PARAM[item_h]</height>
 
                 <control type="group">
                     <left>40</left>
-                    <right>60</right>
+                    <right>$PARAM[pad_right]</right>
 
                     <bottom>25</bottom>
 
@@ -1428,6 +1433,21 @@
                 </control>
             </control>
         </definition>
+    </include>
+
+    <!-- Expanded Wall: the expanded row reaching 20 into the next column's left margin, as List_Core does not pass pad_right -->
+    <include name="Layout_MediaList_Detailed_Wall">
+        <include content="Layout_MediaList_Detailed">
+            <param name="item_h">$PARAM[item_h]</param>
+            <param name="misc">$PARAM[misc]</param>
+            <param name="selected">$PARAM[selected]</param>
+            <param name="indicator">$PARAM[indicator]</param>
+            <param name="variation">$PARAM[variation]</param>
+            <param name="diffuse">$PARAM[diffuse]</param>
+            <param name="icon">$PARAM[icon]</param>
+            <param name="shadow_colordiffuse">$PARAM[shadow_colordiffuse]</param>
+            <param name="pad_right">-20</param>
+        </include>
     </include>
 
     <include name="Layout_DialogSimple">
@@ -2804,39 +2824,46 @@
                     <control type="group">
                         <visible>[$PARAM[include_detailed_labels]] + $EXP[Exp_ListItem_HasLowerDetails]</visible>
 
-                        <include content="Object_InfoCircle_Text_Top">
-                            <label>$PARAM[label]</label>
-                            <include condition="$PARAM[selected]">Color_SelectedText</include>
-                            <textcolor>$PARAM[textcolor]_90</textcolor>
-                            <align>left</align>
-                            <selectedcolor>$PARAM[textcolor]_90</selectedcolor>
-                        </include>
+                        <control type="group">
+                            <include content="Object_InfoCircle_Text_Top">
+                                <label>$PARAM[label]</label>
+                                <include condition="$PARAM[selected]">Color_SelectedText</include>
+                                <textcolor>$PARAM[textcolor]_90</textcolor>
+                                <align>left</align>
+                                <selectedcolor>$PARAM[textcolor]_90</selectedcolor>
+                            </include>
 
-                        <include content="Object_InfoCircle_Text_Sub">
-                            <label>$VAR[Label_Landscape_Lower$PARAM[affix]]</label>
-                            <include condition="$PARAM[selected]">Color_SelectedText</include>
-                            <textcolor>$PARAM[textcolor]_70</textcolor>
-                            <selectedcolor>$PARAM[textcolor]_70</selectedcolor>
-                            <align>left</align>
-                        </include>
-                        <include content="Object_InfoCircle_Text_Sub">
-                            <label>$INFO[ListItem.StartTime]$INFO[ListItem.EndTime, - ,]</label>
-                            <include condition="$PARAM[selected]">Color_SelectedText</include>
-                            <textcolor>$PARAM[textcolor]_70</textcolor>
-                            <selectedcolor>$PARAM[textcolor]_70</selectedcolor>
-                            <align>right</align>
-                            <visible>!String.IsEmpty(ListItem.ChannelNumberLabel)</visible>
-                            <visible>ListItem.InProgress</visible>
-                        </include>
-                        <include content="Object_InfoCircle_Text_Sub">
-                            <label>$INFO[ListItem.Date]</label>
-                            <include condition="$PARAM[selected]">Color_SelectedText</include>
-                            <textcolor>$PARAM[textcolor]_70</textcolor>
-                            <selectedcolor>$PARAM[textcolor]_70</selectedcolor>
-                            <align>right</align>
-                            <visible>!String.IsEmpty(ListItem.ChannelNumberLabel)</visible>
-                            <visible>!ListItem.InProgress</visible>
-                        </include>
+
+                        </control>
+                        <control type="group">
+                            <include content="Object_InfoCircle_Text_Sub">
+                                <label>$VAR[Label_Landscape_Lower$PARAM[affix]]</label>
+                                <include condition="$PARAM[selected]">Color_SelectedText</include>
+                                <textcolor>$PARAM[textcolor]_70</textcolor>
+                                <selectedcolor>$PARAM[textcolor]_70</selectedcolor>
+                                <align>left</align>
+                            </include>
+
+                            <include content="Object_InfoCircle_Text_Sub">
+                                <label>$INFO[ListItem.Date]</label>
+                                <include condition="$PARAM[selected]">Color_SelectedText</include>
+                                <textcolor>$PARAM[textcolor]_70</textcolor>
+                                <selectedcolor>$PARAM[textcolor]_70</selectedcolor>
+                                <align>right</align>
+                                <visible>!String.IsEmpty(ListItem.ChannelNumberLabel)</visible>
+                                <visible>!ListItem.InProgress</visible>
+                            </include>
+
+                            <include content="Object_InfoCircle_Text_Sub">
+                                <label>$INFO[ListItem.StartTime]$INFO[ListItem.EndTime, - ,]</label>
+                                <include condition="$PARAM[selected]">Color_SelectedText</include>
+                                <textcolor>$PARAM[textcolor]_70</textcolor>
+                                <selectedcolor>$PARAM[textcolor]_70</selectedcolor>
+                                <align>right</align>
+                                <visible>!String.IsEmpty(ListItem.ChannelNumberLabel)</visible>
+                                <visible>ListItem.InProgress</visible>
+                            </include>
+                        </control>
                     </control>
                 </control>
             </control>
@@ -2971,6 +2998,8 @@
         <param name="progress">Progress</param>
         <param name="affix" />
         <param name="include_generic">true</param>
+        <!-- When the clear logo shows over the artwork -->
+        <param name="misc">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(tvshow.landscape))</param>
         <definition>
             <control type="group">
 
@@ -3012,7 +3041,7 @@
                 <include content="Object_ClearLogo_WithShadow">
                     <param name="diffuse">$PARAM[diffuse]</param>
                     <param name="icon">$INFO[ListItem.Art(clearlogo)]</param>
-                    <visible>[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,tvshow)] + String.IsEmpty(ListItem.Art(landscape)) + String.IsEmpty(ListItem.Art(tvshow.landscape))</visible>
+                    <visible>$PARAM[misc]</visible>
                 </include>
 
                 <include content="Object_ProgressLine">

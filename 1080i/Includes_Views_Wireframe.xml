@@ -299,15 +299,18 @@
         </definition>
     </include>
 
-    <include name="Wireframe_Columns_Circle">
-        <param name="cell">Wireframe_Hub_Circle</param>
+    <!-- Banner Wall: 2 columns of 860 x 163.33 banners in 900 slots -->
+    <include name="Wireframe_Columns_Banner">
+        <param name="size">Full</param>
+        <param name="cell">Wireframe_Hub_Block</param>
         <param name="fill">main_fg_12</param>
         <param name="first">main_fg_12</param>
         <param name="texture">common/widget_text</param>
-        <param name="width">16.146%</param>
-        <param name="height">28.704%</param>
+        <param name="width">44.792%</param>
+        <param name="height">15.123%</param>
         <definition>
             <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
                 <param name="cell">$PARAM[cell]</param>
                 <param name="fill">$PARAM[first]</param>
                 <param name="texture">$PARAM[texture]</param>
@@ -317,6 +320,40 @@
                 <param name="height">$PARAM[height]</param>
             </include>
             <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">51.042%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+        </definition>
+    </include>
+
+    <!-- 5 columns in 360 slots: the circle row, and the landscape wall with a block cell -->
+    <include name="Wireframe_Columns_Circle">
+        <param name="size">Full</param>
+        <param name="cell">Wireframe_Hub_Circle</param>
+        <param name="fill">main_fg_12</param>
+        <param name="first">main_fg_12</param>
+        <param name="texture">common/widget_text</param>
+        <param name="width">16.146%</param>
+        <param name="height">28.704%</param>
+        <definition>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[first]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">4.167%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
                 <param name="cell">$PARAM[cell]</param>
                 <param name="fill">$PARAM[fill]</param>
                 <param name="texture">$PARAM[texture]</param>
@@ -326,6 +363,7 @@
                 <param name="height">$PARAM[height]</param>
             </include>
             <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
                 <param name="cell">$PARAM[cell]</param>
                 <param name="fill">$PARAM[fill]</param>
                 <param name="texture">$PARAM[texture]</param>
@@ -335,6 +373,7 @@
                 <param name="height">$PARAM[height]</param>
             </include>
             <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
                 <param name="cell">$PARAM[cell]</param>
                 <param name="fill">$PARAM[fill]</param>
                 <param name="texture">$PARAM[texture]</param>
@@ -344,6 +383,7 @@
                 <param name="height">$PARAM[height]</param>
             </include>
             <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
                 <param name="cell">$PARAM[cell]</param>
                 <param name="fill">$PARAM[fill]</param>
                 <param name="texture">$PARAM[texture]</param>
@@ -355,39 +395,207 @@
         </definition>
     </include>
 
+    <!-- Walls: 8 columns of 185 tiles in 225 slots (poster, flyer and square walls) -->
+    <include name="Wireframe_Columns_Wall_Narrow">
+        <param name="size">Full</param>
+        <param name="cell">Wireframe_Hub_Block</param>
+        <param name="fill">main_fg_12</param>
+        <param name="first">main_fg_12</param>
+        <param name="texture">common/widget_text</param>
+        <param name="width">9.635%</param>
+        <param name="height">2.222%</param>
+        <definition>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[first]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">4.167%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">15.885%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">27.604%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">39.323%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">51.042%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">62.760%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">74.479%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">86.198%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+        </definition>
+    </include>
+
+    <!-- Circle Wall: 6 circles of 265 centred in 260 items in 300 slots -->
+    <include name="Wireframe_Columns_Wall_Circle">
+        <param name="size">Full</param>
+        <param name="cell">Wireframe_Hub_Circle</param>
+        <param name="fill">main_fg_12</param>
+        <param name="first">main_fg_12</param>
+        <param name="texture">common/widget_text</param>
+        <param name="width">13.802%</param>
+        <param name="height">24.537%</param>
+        <definition>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[first]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">4.036%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">19.661%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">35.286%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">50.911%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">66.536%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+            <include content="Wireframe_Column">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">$PARAM[cell]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <param name="texture">$PARAM[texture]</param>
+                <param name="left">82.161%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="width">$PARAM[width]</param>
+                <param name="height">$PARAM[height]</param>
+            </include>
+        </definition>
+    </include>
+
     <!-- A row of narrow tiles with optional labels under the tiles or over their bottom edge -->
     <include name="Wireframe_Row_Narrow">
         <param name="size">Full</param>
+        <param name="columns">Narrow</param>
+        <param name="label_width">6.785%</param>
         <param name="first">$VAR[ColorHighlight]</param>
         <param name="height">28.704%</param>
         <param name="labels">false</param>
         <param name="labels_over">false</param>
         <param name="label_first">main_fg_70</param>
         <definition>
-            <include content="Wireframe_Columns_Narrow">
+            <include content="Wireframe_Columns_$PARAM[columns]">
                 <param name="size">$PARAM[size]</param>
                 <param name="first">$PARAM[first]</param>
                 <param name="top">$PARAM[top]</param>
                 <param name="height">$PARAM[height]</param>
             </include>
-            <include content="Wireframe_Columns_Narrow" condition="$PARAM[labels]">
+            <include content="Wireframe_Columns_$PARAM[columns]" condition="$PARAM[labels]">
                 <param name="size">$PARAM[size]</param>
                 <param name="cell">Wireframe_Hub_Bar</param>
                 <param name="fill">main_fg_30</param>
                 <param name="first">main_fg_30</param>
                 <param name="top">$PARAM[label_top]</param>
-                <param name="width">6.785%</param>
+                <param name="width">$PARAM[label_width]</param>
             </include>
             <control type="group">
                 <left>1.042%</left>
                 <width>100%</width>
-                <include content="Wireframe_Columns_Narrow" condition="$PARAM[labels_over]">
+                <include content="Wireframe_Columns_$PARAM[columns]" condition="$PARAM[labels_over]">
                     <param name="size">$PARAM[size]</param>
                     <param name="cell">Wireframe_Hub_Bar</param>
                     <param name="fill">main_fg_70</param>
                     <param name="first">$PARAM[label_first]</param>
                     <param name="top">$PARAM[label_top]</param>
-                    <param name="width">6.785%</param>
+                    <param name="width">$PARAM[label_width]</param>
                 </include>
             </control>
         </definition>
@@ -491,6 +699,45 @@
         </definition>
     </include>
 
+    <!-- Two rows of the landscape wall, drawn by the landscape wall views and the wall hub -->
+    <include name="Wireframe_Wall_Landscape">
+        <param name="size">Full</param>
+        <param name="first">$VAR[ColorHighlight]</param>
+        <definition>
+            <include content="Wireframe_Columns_Circle">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">Wireframe_Hub_Block</param>
+                <param name="first">$PARAM[first]</param>
+                <param name="top">30.556%</param>
+                <param name="width">16.667%</param>
+                <param name="height">16.667%</param>
+            </include>
+            <include content="Wireframe_Columns_Circle">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">Wireframe_Hub_Bar</param>
+                <param name="fill">main_fg_30</param>
+                <param name="first">main_fg_30</param>
+                <param name="top">49.352%</param>
+                <param name="width">10%</param>
+            </include>
+            <include content="Wireframe_Columns_Circle">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">Wireframe_Hub_Block</param>
+                <param name="top">59.259%</param>
+                <param name="width">16.667%</param>
+                <param name="height">16.667%</param>
+            </include>
+            <include content="Wireframe_Columns_Circle">
+                <param name="size">$PARAM[size]</param>
+                <param name="cell">Wireframe_Hub_Bar</param>
+                <param name="fill">main_fg_30</param>
+                <param name="first">main_fg_30</param>
+                <param name="top">78.056%</param>
+                <param name="width">10%</param>
+            </include>
+        </definition>
+    </include>
+
     <include name="Wireframe_Walls">
         <param name="size">Full</param>
         <param name="item">ListItem</param>
@@ -499,85 +746,101 @@
                 <visible>Integer.IsEqual($PARAM[item].Icon,510) | Integer.IsEqual($PARAM[item].Icon,550)</visible>
                 <include content="Wireframe_Row_Narrow">
                     <param name="size">$PARAM[size]</param>
+                    <param name="columns">Wall_Narrow</param>
                     <param name="top">30.556%</param>
-                    <param name="height">20.106%</param>
+                    <param name="height">17.130%</param>
                     <param name="labels">true</param>
-                    <param name="label_top">52.791%</param>
+                    <param name="label_top">49.802%</param>
+                    <param name="label_width">5.781%</param>
                 </include>
                 <include content="Wireframe_Row_Narrow">
                     <param name="size">$PARAM[size]</param>
+                    <param name="columns">Wall_Narrow</param>
                     <param name="first">main_fg_12</param>
-                    <param name="top">62.963%</param>
-                    <param name="height">20.106%</param>
+                    <param name="top">58.796%</param>
+                    <param name="height">17.130%</param>
                     <param name="labels">true</param>
-                    <param name="label_top">85.198%</param>
+                    <param name="label_top">78.042%</param>
+                    <param name="label_width">5.781%</param>
                 </include>
             </control>
             <control type="group">
                 <visible>Integer.IsEqual($PARAM[item].Icon,511) | Integer.IsEqual($PARAM[item].Icon,551)</visible>
-                <include content="Wireframe_Hub_Row">
+                <include content="Wireframe_Wall_Landscape">
                     <param name="size">$PARAM[size]</param>
-                    <param name="top">30.556%</param>
-                    <param name="label_top">54.039%</param>
-                    <param name="first">$VAR[ColorHighlight]</param>
-                </include>
-                <include content="Wireframe_Hub_Row">
-                    <param name="size">$PARAM[size]</param>
-                    <param name="top">62.963%</param>
-                    <param name="label_top">86.446%</param>
                 </include>
             </control>
             <control type="group">
                 <visible>Integer.IsEqual($PARAM[item].Icon,512) | Integer.IsEqual($PARAM[item].Icon,552)</visible>
                 <include content="Wireframe_Row_Narrow">
                     <param name="size">$PARAM[size]</param>
+                    <param name="columns">Wall_Narrow</param>
                     <param name="top">30.556%</param>
+                    <param name="height">24.537%</param>
                 </include>
                 <include content="Wireframe_Row_Narrow">
                     <param name="size">$PARAM[size]</param>
+                    <param name="columns">Wall_Narrow</param>
                     <param name="first">main_fg_12</param>
-                    <param name="top">62.963%</param>
+                    <param name="top">58.796%</param>
+                    <param name="height">24.537%</param>
                 </include>
             </control>
             <control type="group">
                 <visible>Integer.IsEqual($PARAM[item].Icon,513) | Integer.IsEqual($PARAM[item].Icon,553)</visible>
-                <include content="Wireframe_Columns_Circle">
+                <include content="Wireframe_Columns_Wall_Circle">
+                    <param name="size">$PARAM[size]</param>
                     <param name="first">$VAR[ColorHighlight]</param>
                     <param name="top">30.556%</param>
                 </include>
-                <include content="Wireframe_Columns_Circle">
-                    <param name="top">62.963%</param>
+                <include content="Wireframe_Columns_Wall_Circle">
+                    <param name="size">$PARAM[size]</param>
+                    <param name="top">58.796%</param>
                 </include>
             </control>
             <control type="group">
                 <visible>Integer.IsEqual($PARAM[item].Icon,514) | Integer.IsEqual($PARAM[item].Icon,554)</visible>
-                <include content="Wireframe_Columns_Board">
+                <include content="Wireframe_Columns_Banner">
                     <param name="size">$PARAM[size]</param>
                     <param name="first">$VAR[ColorHighlight]</param>
                     <param name="top">30.556%</param>
-                    <param name="height">28.704%</param>
                 </include>
-                <include content="Wireframe_Columns_Board">
+                <include content="Wireframe_Columns_Banner">
                     <param name="size">$PARAM[size]</param>
-                    <param name="top">62.963%</param>
-                    <param name="height">28.704%</param>
+                    <param name="top">49.383%</param>
+                </include>
+                <include content="Wireframe_Columns_Banner">
+                    <param name="size">$PARAM[size]</param>
+                    <param name="top">68.210%</param>
+                </include>
+            </control>
+            <control type="group">
+                <visible>Integer.IsEqual($PARAM[item].Icon,515) | Integer.IsEqual($PARAM[item].Icon,555)</visible>
+                <include content="Wireframe_Expanded_Wall">
+                    <param name="size">$PARAM[size]</param>
                 </include>
             </control>
             <control type="group">
                 <visible>Integer.IsEqual($PARAM[item].Icon,516) | Integer.IsEqual($PARAM[item].Icon,556)</visible>
                 <include content="Wireframe_Row_Narrow">
                     <param name="size">$PARAM[size]</param>
+                    <param name="columns">Wall_Narrow</param>
                     <param name="top">30.556%</param>
+                    <param name="height">24.537%</param>
                     <param name="labels_over">true</param>
-                    <param name="label_top">53.333%</param>
+                    <param name="label_top">49.167%</param>
                     <param name="label_first">$VAR[ColorSelected]</param>
+                    <param name="label_width">5.781%</param>
                 </include>
                 <include content="Wireframe_Row_Narrow">
                     <param name="size">$PARAM[size]</param>
+                    <param name="columns">Wall_Narrow</param>
                     <param name="first">main_fg_12</param>
-                    <param name="top">62.963%</param>
+                    <param name="top">58.796%</param>
+                    <param name="height">24.537%</param>
                     <param name="labels_over">true</param>
-                    <param name="label_top">85.741%</param>
+                    <param name="label_top">77.407%</param>
+                    <param name="label_width">5.781%</param>
                 </include>
             </control>
         </definition>
@@ -765,6 +1028,7 @@
         <param name="use_line_3">false</param>
         <param name="line_3">0</param>
         <param name="line_3_w">0</param>
+        <param name="title_w">15.625%</param>
         <definition>
             <control type="group">
                 <left>$PARAM[left]</left>
@@ -792,7 +1056,7 @@
                     <param name="fill">$PARAM[fill]</param>
                     <left>$PARAM[text_left]</left>
                     <top>$PARAM[title]</top>
-                    <width>15.625%</width>
+                    <width>$PARAM[title_w]</width>
                 </include>
                 <include content="Wireframe_Bar">
                     <param name="size">$PARAM[size]</param>
@@ -899,6 +1163,80 @@
                 <param name="back">$PARAM[back]</param>
                 <param name="fill">$PARAM[fill]</param>
                 <param name="art">$PARAM[art]</param>
+            </include>
+        </definition>
+    </include>
+
+    <!-- Expanded Wall: an expanded list row (890 x 180 box) in a 910 wide column; the title stops short of the details on its right -->
+    <include name="Wireframe_Expanded_Wall_Item">
+        <param name="size">Full</param>
+        <param name="back">false</param>
+        <param name="fill">main_fg_30</param>
+        <param name="art">main_fg_12</param>
+        <definition>
+            <include content="Wireframe_Expanded_Item">
+                <param name="size">$PARAM[size]</param>
+                <param name="left">$PARAM[left]</param>
+                <param name="w">46.354%</param>
+                <param name="end">53.646%</param>
+                <param name="back_h">16.667%</param>
+                <param name="art_w">12.963%</param>
+                <param name="art_h">12.963%</param>
+                <param name="text_left">16.088%</param>
+                <param name="title">3.056%</param>
+                <param name="title_w">11.517%</param>
+                <param name="line_1">7.407%</param>
+                <param name="line_1_w">28.183%</param>
+                <param name="line_2">11.019%</param>
+                <param name="line_2_w">19.85%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="back">$PARAM[back]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <param name="art">$PARAM[art]</param>
+            </include>
+        </definition>
+    </include>
+
+    <!-- One expanded wall row: the two columns, with the first one optionally focused -->
+    <include name="Wireframe_Expanded_Wall_Row">
+        <param name="size">Full</param>
+        <param name="back">false</param>
+        <param name="fill">main_fg_30</param>
+        <param name="art">main_fg_12</param>
+        <definition>
+            <include content="Wireframe_Expanded_Wall_Item">
+                <param name="size">$PARAM[size]</param>
+                <param name="left">3.125%</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="back">$PARAM[back]</param>
+                <param name="fill">$PARAM[fill]</param>
+                <param name="art">$PARAM[art]</param>
+            </include>
+            <include content="Wireframe_Expanded_Wall_Item">
+                <param name="size">$PARAM[size]</param>
+                <param name="left">50.521%</param>
+                <param name="top">$PARAM[top]</param>
+            </include>
+        </definition>
+    </include>
+
+    <include name="Wireframe_Expanded_Wall">
+        <param name="size">Full</param>
+        <definition>
+            <include content="Wireframe_Expanded_Wall_Row">
+                <param name="size">$PARAM[size]</param>
+                <param name="top">28.704%</param>
+                <param name="back">true</param>
+                <param name="fill">$VAR[ColorSelected]</param>
+                <param name="art">$VAR[ColorSelected]</param>
+            </include>
+            <include content="Wireframe_Expanded_Wall_Row">
+                <param name="size">$PARAM[size]</param>
+                <param name="top">47.685%</param>
+            </include>
+            <include content="Wireframe_Expanded_Wall_Row">
+                <param name="size">$PARAM[size]</param>
+                <param name="top">66.667%</param>
             </include>
         </definition>
     </include>
@@ -1116,15 +1454,9 @@
                     <param name="line">26.852%</param>
                 </include>
             </control>
-            <control type="group">
-                <visible>![[Integer.IsGreaterOrEqual($PARAM[item].Icon,510) + Integer.IsLessOrEqual($PARAM[item].Icon,516)] | [Integer.IsGreaterOrEqual($PARAM[item].Icon,550) + Integer.IsLessOrEqual($PARAM[item].Icon,556)]]</visible>
-                <include content="Wireframe_Hub_Section">
-                    <param name="size">$PARAM[size]</param>
-                    <param name="top">87.778%</param>
-                    <param name="line">91.667%</param>
-                    <param name="label_w">6.25%</param>
-                </include>
-            </control>
+            <include content="Wireframe_Hub_Footer">
+                <param name="size">$PARAM[size]</param>
+            </include>
         </definition>
     </include>
 
@@ -1305,6 +1637,19 @@
         </definition>
     </include>
 
+    <!-- The footer line with the item count, drawn by every view and hub -->
+    <include name="Wireframe_Hub_Footer">
+        <param name="size">Full</param>
+        <definition>
+            <include content="Wireframe_Hub_Section">
+                <param name="size">$PARAM[size]</param>
+                <param name="top">87.778%</param>
+                <param name="line">91.667%</param>
+                <param name="label_w">6.25%</param>
+            </include>
+        </definition>
+    </include>
+
     <include name="Wireframe_Hub_Categories">
         <param name="size">Full</param>
         <definition>
@@ -1414,11 +1759,7 @@
                     <param name="label_top">78.113%</param>
                     <param name="first">$PARAM[first]</param>
                 </include>
-                <include content="Wireframe_Hub_Section">
-                    <param name="top">87.778%</param>
-                    <param name="line">91.667%</param>
-                    <param name="label_w">6.25%</param>
-                </include>
+                <include>Wireframe_Hub_Footer</include>
                 <include>Wireframe_Hub_Peek</include>
             </control>
             <control type="group">
@@ -1434,6 +1775,7 @@
                     <param name="label_top">78.113%</param>
                     <param name="first">$PARAM[first]</param>
                 </include>
+                <include>Wireframe_Hub_Footer</include>
             </control>
             <control type="group">
                 <visible>$PARAM[wall]</visible>
@@ -1442,16 +1784,10 @@
                     <param name="top">22.963%</param>
                     <param name="line">26.852%</param>
                 </include>
-                <include content="Wireframe_Hub_Row">
-                    <param name="top">30.556%</param>
-                    <param name="label_top">54.039%</param>
+                <include content="Wireframe_Wall_Landscape">
                     <param name="first">$PARAM[first]</param>
                 </include>
-                <include content="Wireframe_Hub_Row">
-                    <param name="top">62.963%</param>
-                    <param name="label_top">86.446%</param>
-                </include>
-                <include>Wireframe_Hub_Peek</include>
+                <include>Wireframe_Hub_Footer</include>
             </control>
             <control type="group">
                 <visible>$PARAM[simple]</visible>
@@ -1474,24 +1810,22 @@
                     <param name="top">54.63%</param>
                     <param name="label_top">78.113%</param>
                 </include>
-                <include content="Wireframe_Hub_Section">
-                    <param name="top">87.778%</param>
-                    <param name="line">91.667%</param>
-                    <param name="label_w">6.25%</param>
-                </include>
+                <include>Wireframe_Hub_Footer</include>
                 <include>Wireframe_Hub_Peek</include>
             </control>
         </definition>
     </include>
 
+    <!-- item: the listitem the preview draws, Container(id).ListItem when drawn outside the list -->
     <include name="Wireframe_Hub_Preview">
+        <param name="item">ListItem</param>
         <definition>
             <include>Wireframe_Background</include>
             <include content="Wireframe_Hub_Screen">
-                <param name="standard">String.IsEqual(ListItem.Property(mode),Standard)</param>
-                <param name="combined">String.IsEqual(ListItem.Property(mode),Combined)</param>
-                <param name="wall">String.IsEqual(ListItem.Property(mode),Wall)</param>
-                <param name="simple">String.IsEqual(ListItem.Property(mode),Simple)</param>
+                <param name="standard">String.IsEqual($PARAM[item].Property(mode),Standard)</param>
+                <param name="combined">String.IsEqual($PARAM[item].Property(mode),Combined)</param>
+                <param name="wall">String.IsEqual($PARAM[item].Property(mode),Wall)</param>
+                <param name="simple">String.IsEqual($PARAM[item].Property(mode),Simple)</param>
             </include>
         </definition>
     </include>

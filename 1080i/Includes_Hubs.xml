@@ -133,7 +133,7 @@
 
     <include name="Hub_Wall_Widget">
         <param name="target">videos</param>
-        <param name="include">List_Poster_Row</param>
+        <param name="include">List_Poster_Wall</param>
         <param name="visible">true</param>
         <param name="allowhiddenfocus">false</param>
         <param name="allowhiddenfocus_visible">true</param>
@@ -297,6 +297,33 @@
 
     <expression name="Hub_Spotlight_Visible_Expression">[$EXP[Exp_Hubs_Spotlight_SlideDown] + $EXP[Exp_Hubs_Spotlight_HasItems]]</expression>
 
+    <!-- Replaces the info panel with MyWeather's header and current conditions while a weather widget is focused -->
+    <include name="Hub_Weather_Info">
+        <definition>
+            <control type="group">
+                <visible>!$EXP[Exp_Hubs_SlideInfo] + !$EXP[Exp_InfoDialogs] + Integer.IsEqual(Window.Property(TMDBHelper.WidgetContainer),$PARAM[id]) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(is_weather))</visible>
+                <include>Weather_Trend_Header</include>
+                <include>Weather_Trend_Today</include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Item count of the widget shown by the combined and wall switcher. Standard has no switcher so shows none. Slides out with the widgets for the spotlight -->
+    <include name="Hub_Widget_Footer_Left">
+        <param name="slide">260</param>
+        <definition>
+            <control type="group">
+                <include content="Hub_Spotlight_Content_Slide">
+                    <param name="slide">$PARAM[slide]</param>
+                </include>
+                <include content="Furniture_Footer_Left_Label">
+                    <param name="visible">Integer.IsEqual(Container(601).ListItem.Property(widget_id),$PARAM[id])</param>
+                    <param name="label">$INFO[Container($PARAM[id]).NumItems,, $LOCALIZE[31022]]</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
     <include name="Hub_Wall_Info">
         <control type="group">
             <animation effect="fade" start="0" end="100" delay="399" time="1" condition="!$EXP[Hub_Spotlight_Visible_Expression]">Conditional</animation>
@@ -314,6 +341,9 @@
                 </include>
             </control>
         </control>
+        <include content="Hub_Widget_Footer_Left">
+            <param name="id">$PARAM[id]</param>
+        </include>
     </include>
 
     <include name="Hub_Combined_Info">
@@ -349,6 +379,10 @@
                 </include>
             </control>
         </control>
+        <include content="Hub_Widget_Footer_Left">
+            <param name="id">$PARAM[id]</param>
+            <param name="slide">440</param>
+        </include>
     </include>
 
 
