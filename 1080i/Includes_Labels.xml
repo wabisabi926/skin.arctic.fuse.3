@@ -84,10 +84,22 @@
         <value>$LOCALIZE[202]</value>
     </variable>
 
+    <variable name="Label_Setting_Plotline_PVR">
+        <value condition="Skin.String(Plotline.PVR,Genre)">$LOCALIZE[515]</value>
+        <value condition="Skin.String(Plotline.PVR,None)">$LOCALIZE[16018]</value>
+        <value>$LOCALIZE[19029]</value>
+    </variable>
+
     <variable name="Label_Setting_InfoTags_Style">
         <value condition="Skin.String(InfoTags.Style,Pill)">$LOCALIZE[31882]</value>
         <value condition="Skin.String(InfoTags.Style,Text)">$LOCALIZE[31329]</value>
         <value>$LOCALIZE[31942]</value>
+    </variable>
+
+    <variable name="Label_Setting_InfoTags_DurationStyle">
+        <value condition="Skin.String(InfoTags.DurationStyle,Minutes)">$LOCALIZE[180][CR]MM $LOCALIZE[31073]</value>
+        <value condition="Skin.String(InfoTags.DurationStyle,Clock)">$LOCALIZE[180][CR]HH:MM</value>
+        <value>$LOCALIZE[180][CR]H $LOCALIZE[31074] MM $LOCALIZE[31073]</value>
     </variable>
 
     <variable name="Label_Setting_Hub_LiveTV_Search">
@@ -216,6 +228,34 @@
         <value condition="String.EndsWith(Container(6).ListItem.Icon,4)">$LOCALIZE[31916]</value>
         <value condition="String.EndsWith(Container(6).ListItem.Icon,5)">$LOCALIZE[31917]</value>
         <value condition="String.EndsWith(Container(6).ListItem.Icon,6)">$LOCALIZE[31918]</value>
+    </variable>
+
+    <!-- The same descriptions for the first view of a group, drawn by the copies of the viewtype selector in the group list -->
+    <variable name="Label_Viewtype_Group_Description">
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),515)">$LOCALIZE[31909][CR]$LOCALIZE[31954]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),555)">$LOCALIZE[31911][CR]$LOCALIZE[31954]</value>
+        <value condition="Integer.IsGreaterOrEqual(ListItem.Property(item.0.icon),500) + Integer.IsLessOrEqual(ListItem.Property(item.0.icon),506)">$LOCALIZE[31908][CR]$VAR[Label_Viewtype_Group_Tiles]</value>
+        <value condition="Integer.IsGreaterOrEqual(ListItem.Property(item.0.icon),510) + Integer.IsLessOrEqual(ListItem.Property(item.0.icon),516)">$LOCALIZE[31909][CR]$VAR[Label_Viewtype_Group_Tiles]</value>
+        <value condition="Integer.IsGreaterOrEqual(ListItem.Property(item.0.icon),520) + Integer.IsLessOrEqual(ListItem.Property(item.0.icon),526)">$LOCALIZE[31910][CR]$VAR[Label_Viewtype_Group_Tiles]</value>
+        <value condition="Integer.IsGreaterOrEqual(ListItem.Property(item.0.icon),550) + Integer.IsLessOrEqual(ListItem.Property(item.0.icon),556)">$LOCALIZE[31911][CR]$VAR[Label_Viewtype_Group_Tiles]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),580)">$LOCALIZE[31948][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),581)">$LOCALIZE[31949][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),582)">$LOCALIZE[31949][CR]$LOCALIZE[31954]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),583)">$LOCALIZE[31950][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),584)">$LOCALIZE[31951][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),585)">$LOCALIZE[31924][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),527)">$LOCALIZE[31925][CR]$LOCALIZE[31953]</value>
+        <value condition="Integer.IsEqual(ListItem.Property(item.0.icon),528)">$LOCALIZE[31952][CR]$LOCALIZE[31954]</value>
+    </variable>
+
+    <variable name="Label_Viewtype_Group_Tiles">
+        <value condition="String.EndsWith(ListItem.Property(item.0.icon),0)">$LOCALIZE[31912]</value>
+        <value condition="String.EndsWith(ListItem.Property(item.0.icon),1)">$LOCALIZE[31913]</value>
+        <value condition="String.EndsWith(ListItem.Property(item.0.icon),2)">$LOCALIZE[31914]</value>
+        <value condition="String.EndsWith(ListItem.Property(item.0.icon),3)">$LOCALIZE[31915]</value>
+        <value condition="String.EndsWith(ListItem.Property(item.0.icon),4)">$LOCALIZE[31916]</value>
+        <value condition="String.EndsWith(ListItem.Property(item.0.icon),5)">$LOCALIZE[31917]</value>
+        <value condition="String.EndsWith(ListItem.Property(item.0.icon),6)">$LOCALIZE[31918]</value>
     </variable>
 
     <variable name="Label_SetupWizard_WidgetGroup">
@@ -616,52 +656,6 @@
     <variable name="Label_PVRGrpMgr_HideGroup">
         <value condition="String.IsEqual(Control.GetLabel(25),_ (*))">$LOCALIZE[19022]</value>
         <value>$LOCALIZE[19218]</value>
-    </variable>
-
-    <variable name="Label_VideoInfo_DetailsItem">
-
-        <value condition="!String.IsEmpty(ListItem.Property(role))">$INFO[ListItem.Property(role)]</value>
-
-        <value condition="ListItem.IsCollection">$LOCALIZE[31236]</value>
-        <value condition="String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.TvShowTitle)">$INFO[ListItem.TvShowTitle]</value>
-        <value condition="[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)] + !String.IsEmpty(ListItem.Director)">$INFO[ListItem.Director]</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + !String.IsEmpty(ListItem.Property(totalepisodes)) + !String.IsEmpty(ListItem.Property(watchedepisodes))">$INFO[ListItem.Property(watchedepisodes),, $LOCALIZE[1443] ]$INFO[ListItem.Property(totalepisodes),, [LOWERCASE]$LOCALIZE[16102][/LOWERCASE]]</value>
-        <value condition="[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + !String.IsEmpty(ListItem.Episode)">$INFO[ListItem.Episode,, $LOCALIZE[20453]]</value>
-        <value condition="String.IsEqual(ListItem.DBType,song) + !String.IsEmpty(ListItem.Artist)">$INFO[ListItem.Artist]$INFO[ListItem.Album, • ,]</value>
-        <value condition="String.IsEqual(ListItem.DBType,song) + !String.IsEmpty(ListItem.AlbumArtist)">$INFO[ListItem.AlbumArtist]$INFO[ListItem.Album, • ,]</value>
-        <value condition="!String.IsEmpty(ListItem.Artist) + !String.IsEqual(ListItem.DBType,artist)">$INFO[ListItem.Artist]</value>
-        <value condition="!String.IsEmpty(ListItem.AlbumArtist) + !String.IsEqual(ListItem.DBType,artist)">$INFO[ListItem.AlbumArtist]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(Artist_Genre))">$INFO[ListItem.Property(Artist_Genre),,]</value>
-        <value condition="!String.IsEmpty(ListItem.Property(Artist_YearsActive))">$INFO[ListItem.Property(Artist_YearsActive),,]</value>
-
-        <value condition="!String.IsEmpty(ListItem.Label2)">$INFO[ListItem.Label2]</value>
-        <value condition="!String.IsEmpty(ListItem.DBType)">[CAPITALIZE]$INFO[ListItem.DBType][/CAPITALIZE]</value>
-
-        <value condition="String.IsEqual(ListItem.FolderPath,library://video/movies/)">$LOCALIZE[14022]</value>
-        <value condition="String.IsEqual(ListItem.FolderPath,videodb://movies/)">$LOCALIZE[14022]</value>
-        <value condition="String.IsEqual(ListItem.FolderPath,library://video/tvshows/)">$LOCALIZE[14022]</value>
-        <value condition="String.IsEqual(ListItem.FolderPath,videodb://tvshows/)">$LOCALIZE[14022]</value>
-
-        <value condition="String.Contains(ListItem.FolderPath,/years/) + !String.EndsWith(ListItem.FolderPath,/years/)">$LOCALIZE[345]</value>
-
-        <value condition="String.StartsWith(ListItem.FolderPath,library://video/movies/)">$LOCALIZE[20342]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,videodb://movies/)">$LOCALIZE[20342]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,library://video/tvshows/)">$LOCALIZE[20343]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,videodb://tvshows/)">$LOCALIZE[20343]</value>
-
-        <value condition="String.EndsWith(ListItem.FolderPath,/addons.xml/)">$LOCALIZE[24001]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,addons://)">$LOCALIZE[24001]</value>
-
-        <value condition="String.EndsWith(ListItem.FolderPath,.xsp)">$LOCALIZE[559]</value>
-
-        <value condition="String.StartsWith(ListItem.FolderPath,library://music/)">$LOCALIZE[249]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,musicdb://)">$LOCALIZE[249]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,library://)">$LOCALIZE[14022]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,videodb://)">$LOCALIZE[14022]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,pvr://)">$LOCALIZE[31000]</value>
-        <value condition="String.StartsWith(ListItem.FolderPath,plugin://)">$LOCALIZE[24000]</value>
-        <value condition="ListItem.IsFolder">$LOCALIZE[20334]</value>
-        <value>$LOCALIZE[31025]</value>
     </variable>
 
     <variable name="Label_OSD_HintText">
