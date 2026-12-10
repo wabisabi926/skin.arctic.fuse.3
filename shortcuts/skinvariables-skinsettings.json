@@ -30,10 +30,6 @@
             "label": "$LOCALIZE[31808]",
             "description": "$LOCALIZE[31647]"
         },
-        "widgets": {
-            "label": "$LOCALIZE[31103]",
-            "description": "$LOCALIZE[31648]"
-        },
         "details": {
             "label": "$LOCALIZE[33029]",
             "description": "$LOCALIZE[31649]"
@@ -153,7 +149,7 @@
         },
         "widgets_widgets": {
             "label": "$LOCALIZE[31103]",
-            "category": "widgets",
+            "category": "views",
             "icon": "special://skin/extras/icons/layer-group.png",
             "tags": [
                 "$LOCALIZE[31103]"
@@ -161,7 +157,7 @@
         },
         "widgets_information": {
             "label": "$LOCALIZE[19033]",
-            "category": "widgets",
+            "category": "views",
             "icon": "special://skin/extras/icons/circle-info.png",
             "tags": [
                 "$LOCALIZE[19033]"
@@ -228,15 +224,6 @@
             "label": "$LOCALIZE[31610]",
             "category": "tools",
             "icon": "special://skin/extras/icons/calendar.png",
-            "tags": [
-                "$LOCALIZE[31818]"
-            ]
-        },
-        "seasonal_effects": {
-            "label": "$LOCALIZE[31818]",
-            "category": "tools",
-            "icon": "special://skin/extras/icons/wand-magic-sparkles.png",
-            "visible": "Skin.HasSetting(SeasonalTheme.Enable)",
             "tags": [
                 "$LOCALIZE[31818]"
             ]
@@ -734,6 +721,21 @@
                 "$LOCALIZE[31808]"
             ]
         },
+        "interface_text_labels": {
+            "label": "$LOCALIZE[31292]",
+            "control": "button",
+            "group": "interface_text",
+            "description": "$LOCALIZE[31671]",
+            "label2": "$VAR[Label_Settings_TextViewMode]",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(View.UseDetailedListLabels)"
+                }
+            ],
+            "tags": [
+                "$LOCALIZE[31808]"
+            ]
+        },
         "interface_pointer_size": {
             "label": "$LOCALIZE[31094]",
             "control": "button",
@@ -766,18 +768,6 @@
             "onclick": [
                 {
                     "action": "runscript(script.skinvariables,action=buildviews,selector=window,groups=list,configure)"
-                }
-            ]
-        },
-        "views_text_labels": {
-            "label": "$LOCALIZE[31292]",
-            "control": "button",
-            "group": "views_viewtypes",
-            "description": "$LOCALIZE[31671]",
-            "label2": "$VAR[Label_Settings_TextViewMode]",
-            "onclick": [
-                {
-                    "action": "Skin.ToggleSetting(View.UseDetailedListLabels)"
                 }
             ]
         },
@@ -1432,7 +1422,7 @@
         "seasonal_overlay": {
             "label": "$LOCALIZE[31585]",
             "control": "radiobutton",
-            "group": "seasonal_effects",
+            "group": "seasonal_seasonal_themes",
             "description": "$LOCALIZE[31714]",
             "selected": "!Skin.HasSetting(SeasonalTheme.DisableOverlay)",
             "visible": "Skin.HasSetting(SeasonalTheme.Enable)",
@@ -1448,7 +1438,7 @@
         "seasonal_atmosphere": {
             "label": "$LOCALIZE[31620]",
             "control": "radiobutton",
-            "group": "seasonal_effects",
+            "group": "seasonal_seasonal_themes",
             "description": "$LOCALIZE[31715]",
             "selected": "!Skin.HasSetting(SeasonalTheme.DisableLoop)",
             "visible": "Skin.HasSetting(SeasonalTheme.Enable)",
@@ -1464,7 +1454,7 @@
         "seasonal_fly_bys": {
             "label": "$LOCALIZE[31621]",
             "control": "radiobutton",
-            "group": "seasonal_effects",
+            "group": "seasonal_seasonal_themes",
             "description": "$LOCALIZE[31716]",
             "selected": "!Skin.HasSetting(SeasonalTheme.DisableFlyBy)",
             "visible": "Skin.HasSetting(SeasonalTheme.Enable)",
@@ -1477,7 +1467,7 @@
         "seasonal_falling_props": {
             "label": "$LOCALIZE[31622]",
             "control": "button",
-            "group": "seasonal_effects",
+            "group": "seasonal_seasonal_themes",
             "description": "$LOCALIZE[31717]",
             "label2": "$VAR[Label_Setting_SeasonalThemesPropsDensity]",
             "visible": "Skin.HasSetting(SeasonalTheme.Enable)",
