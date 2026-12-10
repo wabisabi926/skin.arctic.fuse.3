@@ -3942,6 +3942,58 @@ msgctxt "#31956"
 msgid "Combined Wall Expanded"
 msgstr "混合墙：展开"
 
+msgctxt "#31957"
+msgid "Cycle hubs"
+msgstr "循环切换分类中心"
+
+msgctxt "#31958"
+msgid "When enabled, pressing up on the first widget or down on the last widget moves to the previous or next hub in the side menu."
+msgstr "启用后，在第一个小组件上按向上或在最后一个小组件上按向下，可切换到侧边菜单中的上一个或下一个分类中心。"
+
+msgctxt "#31959"
+msgid "Select the detail shown above the plot for PVR items: channel, genre, or nothing."
+msgstr "选择 PVR 项目剧情上方显示的信息：频道、类型或不显示。"
+
+msgctxt "#31960"
+msgid "A programme grid with channels down the side."
+msgstr "频道列于侧边的节目网格。"
+
+msgctxt "#31961"
+msgid "A programme grid beside programme details."
+msgstr "节目详情旁的节目网格。"
+
+msgctxt "#31962"
+msgid "A programme grid below programme details."
+msgstr "节目详情下方的节目网格。"
+
+msgctxt "#31963"
+msgid "A programme grid below programme details, beside artwork."
+msgstr "节目详情下方、封面旁的节目网格。"
+
+msgctxt "#31964"
+msgid "A programme grid with channels across the top."
+msgstr "频道列于顶部的节目网格。"
+
+msgctxt "#31965"
+msgid "A programme grid with channels across the top, beside programme details."
+msgstr "频道列于顶部、位于节目详情旁的节目网格。"
+
+msgctxt "#31966"
+msgid "A list of channels with their now and next programmes."
+msgstr "显示当前及接下来节目的频道列表。"
+
+msgctxt "#31967"
+msgid "A channel list beside programme details."
+msgstr "节目详情旁的频道列表。"
+
+msgctxt "#31968"
+msgid "A channel list below programme details."
+msgstr "节目详情下方的频道列表。"
+
+msgctxt "#31969"
+msgid "Programmes show as blocks sized to their airtime."
+msgstr "节目以按播出时长确定大小的方块展示。"
+
 msgctxt "#31980"
 msgid "Reticulating Splines"
 msgstr "正在初始化"
