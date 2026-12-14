@@ -27,6 +27,7 @@
     <include file="Includes_Images.xml" />
     <include file="Includes_Buttons.xml" />
     <include file="Includes_ButtonMenu.xml" />
+    <include file="Includes_StartUp.xml" />
     <include file="Includes_Categories.xml" />
 
     <include file="Dialog_Lists.xml" />
