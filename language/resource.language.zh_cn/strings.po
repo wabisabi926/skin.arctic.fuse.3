@@ -3631,10 +3631,6 @@ msgctxt "#31880"
 msgid "Adjust"
 msgstr "调整"
 
-msgctxt "#31881"
-msgid "Select whether the item details are shown as flags with text, as pills with text, or as pills."
-msgstr "选择项目详情显示为带文字的旗标、带文字的胶囊标签，或仅胶囊标签。"
-
 msgctxt "#31882"
 msgid "Pill"
 msgstr "胶囊标签"
@@ -3994,6 +3990,122 @@ msgctxt "#31969"
 msgid "Programmes show as blocks sized to their airtime."
 msgstr "节目以按播出时长确定大小的方块展示。"
 
+msgctxt "#31970"
+msgid "Divided"
+msgstr "分隔"
+
+msgctxt "#31971"
+msgid "Tilt"
+msgstr "倾斜"
+
+msgctxt "#31972"
+msgid "Plinth"
+msgstr "底座"
+
+msgctxt "#31973"
+msgid "Plain"
+msgstr "简约"
+
+msgctxt "#31974"
+msgid "Show a watched indicator on items that have been played."
+msgstr "对已播放的项目显示已观看指示器。"
+
+msgctxt "#31975"
+msgid "Show an indicator on recently added items."
+msgstr "对最近添加的项目显示指示器。"
+
+msgctxt "#31976"
+msgid "Show an indicator on items that are in the library."
+msgstr "对媒体库中的项目显示指示器。"
+
+msgctxt "#31977"
+msgid "Show an indicator on items that are part of a collection."
+msgstr "对属于合集的项目显示指示器。"
+
+msgctxt "#31978"
+msgid "Show the resume progress of partially watched items."
+msgstr "显示未看完项目的续播进度。"
+
+msgctxt "#31979"
+msgid "Show the number of episodes on TV shows and seasons."
+msgstr "在电视剧和季上显示集数。"
+
 msgctxt "#31980"
 msgid "Reticulating Splines"
 msgstr "正在初始化"
+
+msgctxt "#31981"
+msgid "Show an indicator on guide programmes that are available for catch up."
+msgstr "对节目指南中可回看的节目显示指示器。"
+
+msgctxt "#31982"
+msgid "Show an artwork overlay on items in the Trakt watchlist. Requires TMDbHelper."
+msgstr "为 Trakt 观看列表中的项目显示封面叠加标识。需要 TMDbHelper。"
+
+msgctxt "#31983"
+msgid "Show an artwork overlay on items in the Trakt favourites. Requires TMDbHelper."
+msgstr "为 Trakt 收藏中的项目显示封面叠加标识。需要 TMDbHelper。"
+
+msgctxt "#31984"
+msgid "Show an artwork overlay banner on premiere and finale episodes."
+msgstr "为首播集与结局集显示封面叠加横幅。"
+
+msgctxt "#31985"
+msgid "Show an artwork overlay banner on movies with multiple versions."
+msgstr "为有多个版本的电影显示封面叠加横幅。"
+
+msgctxt "#31986"
+msgid "Wall orientation"
+msgstr "墙式视图方向"
+
+msgctxt "#31987"
+msgid "Select whether wall views scroll vertically down the screen or horizontally across it."
+msgstr "选择墙式视图是沿屏幕纵向滚动还是横向滚动。"
+
+msgctxt "#31988"
+msgid "Vertical"
+msgstr "垂直"
+
+msgctxt "#31989"
+msgid "Horizontal"
+msgstr "水平"
+
+msgctxt "#31990"
+msgid "Guide artwork"
+msgstr "节目指南封面"
+
+msgctxt "#31991"
+msgid "Use the TV guide programme artwork for the blurred background when an item has no fanart."
+msgstr "当项目没有背景图时，使用电视指南节目封面作为模糊背景。"
+
+msgctxt "#31992"
+msgid "Full size panels"
+msgstr "全尺寸面板"
+
+msgctxt "#31993"
+msgid "Extend the backing panel of landscape and square views and widgets to the full height of the item, with the labels on the panel below the artwork."
+msgstr "将横向、方形视图及小组件的背板扩展到项目的整个高度，标签显示在封面下方的面板上。"
+
+msgctxt "#31994"
+msgid "Login"
+msgstr "登录"
+
+msgctxt "#31995"
+msgid "Sync"
+msgstr "同步"
+
+msgctxt "#31996"
+msgid "Subline"
+msgstr "副标题行"
+
+msgctxt "#31997"
+msgid "Select the detail shown below the title in detailed text labels for movies: director or genre."
+msgstr "选择详细文本标签中电影标题下方显示的信息：导演或类型。"
+
+msgctxt "#31998"
+msgid "Select the detail shown below the title in detailed text labels for TV shows: episodes or genre."
+msgstr "选择详细文本标签中电视剧标题下方显示的信息：集数或类型。"
+
+msgctxt "#31999"
+msgid "Select the detail shown below the title in detailed text labels for seasons: episodes or genre."
+msgstr "选择详细文本标签中季标题下方显示的信息：集数或类型。"
