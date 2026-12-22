@@ -163,10 +163,10 @@ msgctxt "#31030"
 msgid "Critics"
 msgstr "影评人"
 
-#: /1080i/Includes_SkinSettings.xml
+#: /1080i/Dialog_DialogProcessInfo.xml
 msgctxt "#31031"
-msgid "HDR type"
-msgstr "HDR 类型"
+msgid "Acceleration"
+msgstr "硬件加速"
 
 #: /1080i/DialogPVRChannelManager.xml
 msgctxt "#31032"
@@ -328,10 +328,10 @@ msgctxt "#31065"
 msgid "Creator"
 msgstr "主创"
 
-#: /1080i/Includes_Search.xml
+#: /1080i/Dialog_DialogProcessInfo.xml
 msgctxt "#31066"
-msgid "Discover"
-msgstr "探索"
+msgid "Bit depth"
+msgstr "位深"
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31067"
@@ -384,6 +384,16 @@ msgctxt "#31077"
 msgid "More Information"
 msgstr "更多信息"
 
+#: /1080i/Dialog_DialogCustom.xml /1080i/Includes_Labels.xml
+msgctxt "#31078"
+msgid "Editorial"
+msgstr "杂志"
+
+#: /1080i/Dialog_DialogCustom.xml /1080i/Includes_Labels.xml
+msgctxt "#31079"
+msgid "Cover"
+msgstr "封面"
+
 #: /1080i/Dialog_DialogCustom.xml
 msgctxt "#31080"
 msgid "Button"
@@ -393,6 +403,11 @@ msgstr "按钮"
 msgctxt "#31081"
 msgid "Others"
 msgstr "其他"
+
+#: /1080i/Dialog_DialogCustom.xml /1080i/Includes_Labels.xml
+msgctxt "#31082"
+msgid "Billboard"
+msgstr "广告牌"
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31083"
@@ -441,6 +456,11 @@ msgctxt "#31092"
 msgid "Detailed information"
 msgstr "详细信息"
 
+#: /1080i/Dialog_DialogCustom.xml /1080i/Includes_Labels.xml
+msgctxt "#31093"
+msgid "Column"
+msgstr "分栏"
+
 #: /1080i/SkinSettings.xml
 msgctxt "#31094"
 msgid "Pointer size"
@@ -475,6 +495,11 @@ msgstr "上次播出"
 msgctxt "#31100"
 msgid "Row Board"
 msgstr "行：看板"
+
+#: /1080i/Dialog_DialogCustom.xml /1080i/Includes_Labels.xml
+msgctxt "#31101"
+msgid "Showcase"
+msgstr "橱窗"
 
 #: /1080i/Includes_DialogInfo.xml
 msgctxt "#31102"
@@ -540,10 +565,10 @@ msgctxt "#31115"
 msgid "Australian summer"
 msgstr "澳洲夏日风"
 
-#: /1080i/SkinSettings.xml
+#: /1080i/Dialog_DialogCustom.xml /1080i/Includes_Labels.xml
 msgctxt "#31116"
-msgid "Winter frost"
-msgstr "冬日寒霜风"
+msgid "Accordion"
+msgstr "手风琴"
 
 #: /1080i/DialogPlayerProcessInfo.xml
 msgctxt "#31117"
@@ -743,10 +768,10 @@ msgctxt "#31158"
 msgid "Layout"
 msgstr "布局"
 
-#: /1080i/Custom_1120_VideoInfo_Details.xml
+#: /1080i/Dialog_DialogCustom.xml /1080i/Includes_Labels.xml
 msgctxt "#31159"
-msgid "Version"
-msgstr "版本"
+msgid "Almanac"
+msgstr "年鉴"
 
 msgctxt "#31160"
 msgid "REC"
@@ -767,6 +792,11 @@ msgctxt "#31163"
 msgid "Combined Flyer"
 msgstr "混合：横版海报"
 
+#: /1080i/Dialog_DialogCustom.xml /1080i/Includes_Labels.xml
+msgctxt "#31164"
+msgid "Pillar"
+msgstr "立柱"
+
 #: /1080i/SkinSettings.xml
 msgctxt "#31165"
 msgid "On pause"
@@ -782,10 +812,10 @@ msgctxt "#31167"
 msgid "Logo"
 msgstr "徽标"
 
-#: /1080i/Includes_Views_List.xml
+#: /shortcuts/skinviewtypes.json
 msgctxt "#31168"
-msgid "List Square"
-msgstr "列表：方形"
+msgid "Tall"
+msgstr "高版"
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31169"
@@ -801,6 +831,11 @@ msgstr "备注"
 msgctxt "#31171"
 msgid "On-screen keyboard size"
 msgstr "屏幕键盘大小"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31172"
+msgid "Tall Portrait"
+msgstr "高版：竖版"
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31173"
@@ -864,6 +899,11 @@ msgctxt "#31185"
 msgid "Autoscroll"
 msgstr "自动滚动"
 
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31186"
+msgid "Tall Canvas"
+msgstr "高版：画布"
+
 msgctxt "#31187"
 msgid "Autoscroll interval"
 msgstr "自动滚动间隔"
@@ -903,8 +943,8 @@ msgstr "专辑时长"
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31195"
-msgid "Light"
-msgstr "浅色"
+msgid "Items show tall artwork with the logo and details over the bottom edge."
+msgstr "项目以竖长封面展示，徽标与详情置于封面下边缘。"
 
 msgctxt "#31196"
 msgid "Up Next"
@@ -1073,6 +1113,11 @@ msgstr "蒸汽波色系"
 msgctxt "#31230"
 msgid "Calendar"
 msgstr "节目日历"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31231"
+msgid "Items show wide artwork with the logo and details over the bottom edge."
+msgstr "项目以宽幅封面展示，徽标与详情置于封面下边缘。"
 
 #: /1080i/Custom_1111_Dialog_ColourPicker.xml
 msgctxt "#31232"
@@ -1250,10 +1295,10 @@ msgctxt "#31271"
 msgid "Image folder"
 msgstr "图像文件夹"
 
-#: /1080i/Includes_Search_View.xml
+#: /1080i/Includes_Views_Wall.xml
 msgctxt "#31272"
-msgid "Searching"
-msgstr "正在搜索"
+msgid "Tall Cover"
+msgstr "高版：封面"
 
 msgctxt "#31273"
 msgid "Label"
@@ -1269,9 +1314,29 @@ msgctxt "#31275"
 msgid "Customise search"
 msgstr "自定义搜索"
 
+#: /1080i/Includes_Labels.xml
+msgctxt "#31276"
+msgid "Items show square artwork beside a spine with the logo and details."
+msgstr "项目以方形封面搭配书脊展示，并附徽标与详情。"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31277"
+msgid "Wall Cover"
+msgstr "墙：封面"
+
+#: /1080i/Includes_Views_Row.xml
+msgctxt "#31278"
+msgid "Row Cover"
+msgstr "行：封面"
+
 msgctxt "#31279"
 msgid "Studio icons"
 msgstr "制作公司图标"
+
+#: /1080i/Dialog_DialogCustom.xml /1080i/Includes_Labels.xml
+msgctxt "#31280"
+msgid "Portrait"
+msgstr "竖版"
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31281"
@@ -1338,13 +1403,15 @@ msgctxt "#31294"
 msgid "Bookmarks and chapters"
 msgstr "书签与章节"
 
+#: /1080i/Includes_Views_Wall.xml
 msgctxt "#31295"
-msgid "Channels"
-msgstr "频道"
+msgid "Tall Editorial"
+msgstr "高版：杂志"
 
+#: /1080i/Includes_Views_Wall.xml
 msgctxt "#31296"
-msgid "Playlist"
-msgstr "播放列表"
+msgid "Tall Accordion"
+msgstr "高版：手风琴"
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31297"
@@ -1364,10 +1431,15 @@ msgctxt "#31300"
 msgid "Window"
 msgstr "窗口"
 
-#: /1080i/Includes_Labels.xml
+#: /1080i/Includes_Views_Wall.xml
 msgctxt "#31301"
-msgid "Crew"
-msgstr "剧组"
+msgid "Tall Column"
+msgstr "高版：分栏"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31302"
+msgid "Tall Billboard"
+msgstr "高版：广告牌"
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31303"
@@ -1378,6 +1450,16 @@ msgstr "自定义备用图像文件夹"
 msgctxt "#31304"
 msgid "lists"
 msgstr "列表"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31305"
+msgid "One row of items that fills the screen below a section heading."
+msgstr "在分区标题下方以单行铺满屏幕展示项目。"
+
+#: /1080i/Includes_Labels.xml
+msgctxt "#31306"
+msgid "Items show a page with the logo, details and plot beside wide artwork and a poster."
+msgstr "项目以页面形式展示，徽标、详情与剧情位于宽幅封面和海报旁。"
 
 #: /1080i/Includes_DialogInfo.xml
 msgctxt "#31307"
@@ -1404,12 +1486,34 @@ msgctxt "#31311"
 msgid "Weekly"
 msgstr "每周"
 
-#: /1080i/Includes_MediaFilter.xml
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31312"
+msgid "Tall Panorama"
+msgstr "高版：全景"
+
+#: /1080i/Includes_Views_Wall.xml
+msgctxt "#31313"
+msgid "Tall Quad"
+msgstr "高版：四联"
+
+#: /1080i/Includes_Views_List.xml
+msgctxt "#31314"
+msgid "Tall Poster"
+msgstr "高版：海报"
+
+#: /1080i/Includes_Views.xml
+msgctxt "#31315"
+msgid "Changes to this widget will not be visible until the widgets are rebuilt. Rebuild now?"
+msgstr "对此小组件的更改在重建小组件后才会生效。立即重建？"
+
+msgctxt "#31316"
+msgid "Customise widget"
+msgstr "自定义小组件"
+
 msgctxt "#31319"
 msgid "View"
 msgstr "视图"
 
-#: /1080i/Includes_Views.xml
 msgctxt "#31320"
 msgid "Square"
 msgstr "方形"
@@ -1478,6 +1582,31 @@ msgctxt "#31340"
 msgid "Reset skin to defaults"
 msgstr "重置皮肤为默认值"
 
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31341"
+msgid "Jellyfin (JellyCon)"
+msgstr "Jellyfin (JellyCon)"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31342"
+msgid "Movies and TV shows from Jellyfin alongside Kodi music, Live TV and add-ons"
+msgstr "将 Jellyfin 的电影和剧集与 Kodi 的音乐、电视直播及插件一并展示"
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31343"
+msgid "Use recommended defaults (JellyCon)"
+msgstr "使用推荐默认值 (JellyCon)"
+
+#: /shortcuts/presets/jellycon/
+msgctxt "#31344"
+msgid "Next Up"
+msgstr "接下来播放"
+
+#: /shortcuts/presets/jellycon/
+msgctxt "#31345"
+msgid "Jellyfin libraries"
+msgstr "Jellyfin 媒体库"
+
 msgctxt "#31346"
 msgid "More by this artist"
 msgstr "该艺术家的更多作品"
@@ -1495,6 +1624,16 @@ msgstr "频道节目指南"
 msgctxt "#31349"
 msgid "Up action"
 msgstr "向上动作"
+
+#: /shortcuts/skinvariables-skinsettings.json
+msgctxt "#31350"
+msgid "Use JellyCon for the Watched page"
+msgstr "在“已观看”页面使用 JellyCon"
+
+#: /shortcuts/skinvariables-skinsettings.json
+msgctxt "#31351"
+msgid "Show recently watched movies and episodes from the active JellyCon account. Turn this off to use monthly history from TMDbHelper."
+msgstr "显示当前 JellyCon 账户最近观看的电影和剧集。关闭此项则改用 TMDbHelper 提供的月度观看记录。"
 
 #: /1080i/Includes_Labels.xml
 msgctxt "#31353"
@@ -2568,10 +2707,9 @@ msgstr "此分类包含页眉、页脚、上下文菜单、文字与鼠标指针
 
 #: /1080i/SkinSettings.xml
 msgctxt "#31647"
-msgid "This category contains the settings for viewtypes, indicators, navigation and Live TV."
-msgstr "此分类包含视图类型、指示器、导航与电视直播的设置。"
+msgid "This category contains the settings for viewtypes, indicators, navigation, Live TV, widgets and the information dialog widgets and buttons."
+msgstr "此分类包含视图类型、指示器、导航、电视直播、小组件以及信息对话框小组件与按钮的设置。"
 
-#: /1080i/SkinSettings.xml
 msgctxt "#31648"
 msgid "This category contains the settings for widget behaviour and the information dialog widgets and buttons."
 msgstr "此分类包含小组件行为以及信息对话框中小组件与按钮的设置。"
@@ -3571,17 +3709,14 @@ msgctxt "#31865"
 msgid "Enter a search term to begin."
 msgstr "输入搜索词即可开始。"
 
-#: /1080i/Includes_Search.xml
 msgctxt "#31866"
 msgid "Selector"
 msgstr "选择器"
 
-#: /1080i/Includes_Search.xml
 msgctxt "#31867"
 msgid "Standard shows the results of each content type in its own row. Combined shows a single results row with a selector to choose all results or a content type or source."
 msgstr "标准模式将每种内容类型的结果分别显示在各自的行中。混合模式只显示一行结果，并通过选择器在全部结果、某种内容类型或某个来源之间切换。"
 
-#: /1080i/Includes_Search.xml
 msgctxt "#31868"
 msgid "Choose whether the combined selector lists each content type or each source alongside all results."
 msgstr "选择混合模式下的选择器在“全部结果”之外列出各内容类型还是各来源。"
@@ -3596,17 +3731,14 @@ msgctxt "#31870"
 msgid "Masquerade"
 msgstr "假面舞会"
 
-#: /1080i/Dialog_DialogSelect.xml
 msgctxt "#31872"
 msgid "Logo position"
 msgstr "徽标位置"
 
-#: /1080i/Dialog_DialogSelect.xml
 msgctxt "#31873"
 msgid "Move the logo, text and profile selector on the splash and login screens upwards."
 msgstr "将启动画面和登录界面上的徽标、文字与用户选择器整体上移。"
 
-#: /1080i/Dialog_DialogSelect.xml
 msgctxt "#31875"
 msgid "Show the splash screen with the current position. Press any button, click or move the mouse to close the preview."
 msgstr "按当前位置预览启动画面。按任意键、点击或移动鼠标即可关闭预览。"
@@ -3684,7 +3816,7 @@ msgctxt "#31893"
 msgid "Reflection"
 msgstr "倒影"
 
-#: /shortcuts/skinvariables-skinsettings.json
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
 msgctxt "#31894"
 msgid "Select how genres, studios, countries and items without artwork are shown."
 msgstr "选择流派、工作室、国家/地区以及无图项目的显示方式。"
@@ -3716,8 +3848,8 @@ msgstr "放射纹"
 
 #: /1080i/Custom_1138_Dialog_IconStyle.xml
 msgctxt "#31900"
-msgid "Corner Arc"
-msgstr "角弧"
+msgid "Quarter"
+msgstr "四分之一圆"
 
 #: /1080i/Custom_1138_Dialog_IconStyle.xml
 msgctxt "#31901"
@@ -3754,74 +3886,91 @@ msgctxt "#31907"
 msgid "Flixart Visibility"
 msgstr "FlixArt 显示方式"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31908"
 msgid "One row of items below the details of the focused item."
 msgstr "在聚焦项目详情下方显示一行项目。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31909"
 msgid "Rows of items that fill the screen below a section heading."
 msgstr "在分区标题下方以多行铺满屏幕展示项目。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31910"
 msgid "One row of items below the details of the focused item, with categories above the row."
 msgstr "在聚焦项目详情下方显示一行项目，类别置于该行上方。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31911"
 msgid "Rows of items that fill the screen, with categories above them."
 msgstr "以多行铺满屏幕展示项目，类别置于项目上方。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31912"
 msgid "Items show square artwork with labels below."
 msgstr "项目以方形封面展示，标签置于下方。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31913"
 msgid "Items show landscape artwork with labels below."
 msgstr "项目以横版封面展示，标签置于下方。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31914"
 msgid "Items show poster artwork."
 msgstr "项目以海报展示。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31915"
 msgid "Items show round artwork."
 msgstr "项目以圆形封面展示。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31916"
 msgid "Items show wide board artwork."
 msgstr "项目以宽幅看板封面展示。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31917"
 msgid "The focused item opens out into a wide card."
 msgstr "聚焦项目展开为宽卡片。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31918"
 msgid "Items show poster artwork with labels over the bottom edge."
 msgstr "项目以海报展示，标签置于海报下边缘。"
 
+#: /1080i/Includes_DialogInfo.xml
 msgctxt "#31919"
-msgid "A list of items beside a large panel with the focused item's artwork."
-msgstr "在显示聚焦项目封面的大面板旁展示项目列表。"
+msgid "Subscribers"
+msgstr "订阅数"
 
+#: /1080i/Includes_DialogInfo.xml
 msgctxt "#31920"
-msgid "A wide list of items beside the focused item's poster."
-msgstr "在聚焦项目的海报旁展示宽幅项目列表。"
+msgid "Views"
+msgstr "观看次数"
 
+#: /1080i/Includes_DialogInfo.xml
 msgctxt "#31921"
-msgid "A list of items with artwork and a short plot, beside the focused item's poster."
-msgstr "在聚焦项目的海报旁展示包含封面与简短剧情的项目列表。"
+msgid "Likes"
+msgstr "点赞数"
 
+#: /1080i/Includes_DialogInfo.xml
 msgctxt "#31922"
-msgid "A short list of items below the details of the focused item, beside its landscape artwork."
-msgstr "在聚焦项目详情下方、横版封面旁展示简短项目列表。"
+msgid "Upload date"
+msgstr "上传日期"
 
 msgctxt "#31923"
 msgid "A short list of items below the details of the focused item, beside its landscape and poster artwork."
 msgstr "在聚焦项目详情下方、横版与海报封面旁展示简短项目列表。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31924"
 msgid "A list of items beside the focused item's square artwork."
 msgstr "在聚焦项目的方形封面旁展示项目列表。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31925"
 msgid "A list of categories beside the items in the selected category, with artwork and a short plot."
 msgstr "在选中类别的项目旁展示类别列表，项目包含封面与简短剧情。"
@@ -3830,50 +3979,67 @@ msgctxt "#31926"
 msgid "Items with artwork and a short plot, with categories above them, beside the focused item's poster."
 msgstr "在聚焦项目的海报旁展示包含封面与简短剧情的项目列表，类别置于项目上方。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31927"
 msgid "Play action"
 msgstr "播放操作"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31928"
 msgid "Context menu"
 msgstr "上下文菜单"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31929"
 msgid "Browse action"
 msgstr "浏览操作"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31930"
 msgid "Choose what happens when a playable library item in a widget is clicked."
 msgstr "选择点击小组件中可播放的媒体库项目时执行的操作。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31931"
 msgid "Choose what happens when a library folder item, such as a show or album, in a widget is clicked."
 msgstr "选择点击小组件中的媒体库文件夹项目（如电视剧或专辑）时执行的操作。"
 
+#: /1080i/Dialog_DialogShortcuts.xml
 msgctxt "#31932"
 msgid "Choose the shortcut, path, label, icon and submenu of this hub."
 msgstr "选择此分类中心的快捷方式、路径、标签、图标与子菜单。"
 
+#: /1080i/Dialog_DialogShortcuts.xml
 msgctxt "#31933"
 msgid "Menu"
 msgstr "菜单"
 
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31936"
+msgid "One large widget with a selector to switch widgets"
+msgstr "单个大尺寸小组件，带切换小组件的选择器"
+
+#: /1080i/Includes_DialogInfo.xml
 msgctxt "#31937"
 msgid "Department"
 msgstr "部门"
 
+#: /1080i/Dialog_InfoLine.xml
 msgctxt "#31938"
-msgid "Information line"
+msgid "Infoline"
 msgstr "信息行"
 
+#: /1080i/Dialog_InfoLine.xml
 msgctxt "#31939"
 msgid "of 10 units used"
 msgstr " / 10 个单位已使用"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31940"
 msgid "Process Info"
 msgstr "进程信息"
 
+#: /1080i/DialogPlayerProcessInfo.xml
 msgctxt "#31941"
 msgid "Change"
 msgstr "切换"
@@ -3898,214 +4064,267 @@ msgctxt "#31946"
 msgid "Choose the lyrics add-on that the lyrics button in the music OSD opens. When none is chosen, the button asks the first time."
 msgstr "选择音乐 OSD 中歌词按钮打开的歌词插件。未选择时，首次点击会进行询问。"
 
+#: /1080i/Includes_Views_Combined_Wall.xml
 msgctxt "#31947"
 msgid "Combined Wall Banner"
 msgstr "混合墙：横幅"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31948"
 msgid "A list of items beside the focused item's landscape artwork."
 msgstr "在聚焦项目的横版封面旁展示项目列表。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31949"
 msgid "A list of items beside the focused item's poster."
 msgstr "在聚焦项目的海报旁展示项目列表。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31950"
 msgid "A list of items below the details of the focused item, beside its landscape artwork."
 msgstr "在聚焦项目详情下方、横版封面旁展示项目列表。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31951"
 msgid "A list of items below the details of the focused item, beside its landscape and poster artwork."
 msgstr "在聚焦项目详情下方、横版与海报封面旁展示项目列表。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31952"
 msgid "A list of items with categories above them, beside the focused item's poster."
 msgstr "在聚焦项目的海报旁展示项目列表，类别置于项目上方。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31953"
 msgid "Items show a small round thumbnail beside their label."
 msgstr "项目在标签旁显示小型圆形缩略图。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31954"
 msgid "Items show landscape artwork with a short plot."
 msgstr "项目以横版封面展示，并附简短剧情。"
 
+#: /1080i/Includes_Views_Wall.xml
 msgctxt "#31955"
 msgid "Wall Expanded"
 msgstr "墙：展开"
 
+#: /1080i/Includes_Views_Combined_Wall.xml
 msgctxt "#31956"
 msgid "Combined Wall Expanded"
 msgstr "混合墙：展开"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31957"
 msgid "Cycle hubs"
 msgstr "循环切换分类中心"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31958"
 msgid "When enabled, pressing up on the first widget or down on the last widget moves to the previous or next hub in the side menu."
 msgstr "启用后，在第一个小组件上按向上或在最后一个小组件上按向下，可切换到侧边菜单中的上一个或下一个分类中心。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31959"
 msgid "Select the detail shown above the plot for PVR items: channel, genre, or nothing."
 msgstr "选择 PVR 项目剧情上方显示的信息：频道、类型或不显示。"
 
+#: /1080i/Dialog_DialogSelect.xml
 msgctxt "#31960"
 msgid "A programme grid with channels down the side."
 msgstr "频道列于侧边的节目网格。"
 
+#: /1080i/Dialog_DialogSelect.xml
 msgctxt "#31961"
 msgid "A programme grid beside programme details."
 msgstr "节目详情旁的节目网格。"
 
+#: /1080i/Dialog_DialogSelect.xml
 msgctxt "#31962"
 msgid "A programme grid below programme details."
 msgstr "节目详情下方的节目网格。"
 
+#: /1080i/Dialog_DialogSelect.xml
 msgctxt "#31963"
 msgid "A programme grid below programme details, beside artwork."
 msgstr "节目详情下方、封面旁的节目网格。"
 
+#: /1080i/Dialog_DialogSelect.xml
 msgctxt "#31964"
 msgid "A programme grid with channels across the top."
 msgstr "频道列于顶部的节目网格。"
 
+#: /1080i/Dialog_DialogSelect.xml
 msgctxt "#31965"
 msgid "A programme grid with channels across the top, beside programme details."
 msgstr "频道列于顶部、位于节目详情旁的节目网格。"
 
+#: /1080i/Dialog_DialogSelect.xml
 msgctxt "#31966"
 msgid "A list of channels with their now and next programmes."
 msgstr "显示当前及接下来节目的频道列表。"
 
+#: /1080i/Dialog_DialogSelect.xml
 msgctxt "#31967"
 msgid "A channel list beside programme details."
 msgstr "节目详情旁的频道列表。"
 
+#: /1080i/Dialog_DialogSelect.xml
 msgctxt "#31968"
 msgid "A channel list below programme details."
 msgstr "节目详情下方的频道列表。"
 
+#: /1080i/Dialog_DialogSelect.xml
 msgctxt "#31969"
 msgid "Programmes show as blocks sized to their airtime."
 msgstr "节目以按播出时长确定大小的方块展示。"
 
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
 msgctxt "#31970"
 msgid "Divided"
 msgstr "分隔"
 
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
 msgctxt "#31971"
 msgid "Tilt"
 msgstr "倾斜"
 
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
 msgctxt "#31972"
 msgid "Plinth"
 msgstr "底座"
 
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
 msgctxt "#31973"
 msgid "Plain"
 msgstr "简约"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31974"
 msgid "Show a watched indicator on items that have been played."
 msgstr "对已播放的项目显示已观看指示器。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31975"
 msgid "Show an indicator on recently added items."
 msgstr "对最近添加的项目显示指示器。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31976"
 msgid "Show an indicator on items that are in the library."
 msgstr "对媒体库中的项目显示指示器。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31977"
 msgid "Show an indicator on items that are part of a collection."
 msgstr "对属于合集的项目显示指示器。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31978"
 msgid "Show the resume progress of partially watched items."
 msgstr "显示未看完项目的续播进度。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31979"
 msgid "Show the number of episodes on TV shows and seasons."
 msgstr "在电视剧和季上显示集数。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31980"
 msgid "Reticulating Splines"
 msgstr "正在初始化"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31981"
 msgid "Show an indicator on guide programmes that are available for catch up."
 msgstr "对节目指南中可回看的节目显示指示器。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31982"
 msgid "Show an artwork overlay on items in the Trakt watchlist. Requires TMDbHelper."
 msgstr "为 Trakt 观看列表中的项目显示封面叠加标识。需要 TMDbHelper。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31983"
 msgid "Show an artwork overlay on items in the Trakt favourites. Requires TMDbHelper."
 msgstr "为 Trakt 收藏中的项目显示封面叠加标识。需要 TMDbHelper。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31984"
 msgid "Show an artwork overlay banner on premiere and finale episodes."
 msgstr "为首播集与结局集显示封面叠加横幅。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31985"
 msgid "Show an artwork overlay banner on movies with multiple versions."
 msgstr "为有多个版本的电影显示封面叠加横幅。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31986"
 msgid "Wall orientation"
 msgstr "墙式视图方向"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31987"
 msgid "Select whether wall views scroll vertically down the screen or horizontally across it."
 msgstr "选择墙式视图是沿屏幕纵向滚动还是横向滚动。"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31988"
 msgid "Vertical"
 msgstr "垂直"
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31989"
 msgid "Horizontal"
 msgstr "水平"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31990"
 msgid "Guide artwork"
 msgstr "节目指南封面"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31991"
 msgid "Use the TV guide programme artwork for the blurred background when an item has no fanart."
 msgstr "当项目没有背景图时，使用电视指南节目封面作为模糊背景。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31992"
 msgid "Full size panels"
 msgstr "全尺寸面板"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31993"
 msgid "Extend the backing panel of landscape and square views and widgets to the full height of the item, with the labels on the panel below the artwork."
 msgstr "将横向、方形视图及小组件的背板扩展到项目的整个高度，标签显示在封面下方的面板上。"
 
+#: /1080i/Includes_StartUp.xml
 msgctxt "#31994"
 msgid "Login"
 msgstr "登录"
 
+#: /1080i/Includes_DialogInfo.xml
 msgctxt "#31995"
 msgid "Sync"
 msgstr "同步"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31996"
 msgid "Subline"
 msgstr "副标题行"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31997"
 msgid "Select the detail shown below the title in detailed text labels for movies: director or genre."
 msgstr "选择详细文本标签中电影标题下方显示的信息：导演或类型。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31998"
 msgid "Select the detail shown below the title in detailed text labels for TV shows: episodes or genre."
 msgstr "选择详细文本标签中电视剧标题下方显示的信息：集数或类型。"
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31999"
 msgid "Select the detail shown below the title in detailed text labels for seasons: episodes or genre."
 msgstr "选择详细文本标签中季标题下方显示的信息：集数或类型。"
