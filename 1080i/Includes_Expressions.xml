@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 
+    <expression name="Exp_GradientPicker">String.IsEqual(Window(Home).Property(ColorPicker_Type),Gradient)</expression>
     <expression name="Exp_FocusStyle_Outlined">Skin.HasSetting(OutlinedFocusedStyle)</expression>
 
     <expression name="Exp_StartUp_CustomImage">!String.IsEmpty(Skin.String(Startup.ImageFolder)) + !Skin.String(Startup.ImageFolder,special://skin/extras/backgrounds/launch/)</expression>
@@ -82,16 +83,7 @@
     <!-- ============== -->
     <!-- Colour Schemes -->
     <!-- ============== -->
-    <expression name="Exp_DialogTheme_IsAdaptive">[$EXP[Exp_TMDbHelper_IsBlur] + Skin.String(Background.DialogImage,Adaptive)]</expression>
-
-    <expression name="Exp_ColourHighlight_IsAqua">[String.IsEqual(Skin.String(focuscolor.name),ff00b8d4) + Skin.HasSetting(RevertSelectedText)]</expression>
-    <expression name="Exp_ColourHighlight_IsTropical">[String.IsEqual(Skin.String(focuscolor.name),fff4511e) + Skin.HasSetting(RevertSelectedText)]</expression>
-
-    <expression name="Exp_ColourHighlight_IsWhite">[String.IsEmpty(Skin.String(focuscolor.name)) + !Skin.HasSetting(RevertSelectedText)]</expression>
-    <expression name="Exp_ColourHighlight_IsMiami">[String.IsEqual(Skin.String(focuscolor.name),ffe91e63) + Skin.HasSetting(RevertSelectedText)]</expression>
-
-    <expression name="Exp_ColourHighlight_IsBlue">[String.IsEqual(Skin.String(focuscolor.name),ff0091ea) + Skin.HasSetting(RevertSelectedText)]</expression>
-    <expression name="Exp_ColourHighlight_IsPurple">[String.IsEqual(Skin.String(focuscolor.name),ff5528a8) + Skin.HasSetting(RevertSelectedText)]</expression>
+    <expression name="Exp_DialogTheme_IsAdaptive">[Skin.String(Background.DialogImage,Adaptive)]</expression>
 
     <expression name="Exp_ColourPreset_BrightWhite">[$EXP[Exp_ColourHighlight_IsWhite] + [String.IsEmpty(Skin.String(Background.DialogImage)) | Skin.String(Background.DialogImage,Adaptive)] + [Skin.String(Background.Image,special://skin/extras/backgrounds/blur/purple_blur.jpg) | String.IsEmpty(Skin.String(Background.Image))]]</expression>
     <expression name="Exp_ColourPreset_MiamiVaporwave">[$EXP[Exp_ColourHighlight_IsMiami] + [String.IsEmpty(Skin.String(Background.DialogImage)) | Skin.String(Background.DialogImage,Adaptive)] + [Skin.String(Background.Image,special://skin/extras/backgrounds/blur/purple_blur.jpg) | String.IsEmpty(Skin.String(Background.Image))]]</expression>
@@ -137,6 +129,8 @@
          count of the all results only once a container is filled, so it holds while the script refills the containers -->
     <expression name="Exp_MultiSearch_HasResults">Integer.IsGreater(Window.Property(SkinVariables.MultiSearch.Count),0) |!Integer.IsEqual(Container(501).NumItems,0) | !Integer.IsEqual(Container(502).NumItems,0) | !Integer.IsEqual(Container(503).NumItems,0) | !Integer.IsEqual(Container(504).NumItems,0) | !Integer.IsEqual(Container(505).NumItems,0) | !Integer.IsEqual(Container(506).NumItems,0) | !Integer.IsEqual(Container(507).NumItems,0) | !Integer.IsEqual(Container(508).NumItems,0) | !Integer.IsEqual(Container(509).NumItems,0) | !Integer.IsEqual(Container(510).NumItems,0)</expression>
     <expression name="Exp_MultiSearch_IsEmpty">!$EXP[Exp_MultiSearch_IsBusy] + !$EXP[Exp_MultiSearch_HasResults]</expression>
+
+    <expression name="Exp_Settings_JellyConHistory">[Skin.HasSetting(History.JellyCon) + System.AddonIsEnabled(plugin.video.jellycon)]</expression>
 
     <!-- SkinVariables skin settings: the search category (-200) is selected. A search or tag selects it and leaving it clears the search -->
     <expression name="Exp_SkinSettings_IsSearchCategory">String.IsEqual(Window.Property(SkinVariables.SkinSettings.Category),SkinVariables.Search)</expression>
@@ -205,6 +199,7 @@
                 !String.IsEmpty(Window(Home).Property(InfoPanel.FullSwitch)) | $EXP[Exp_PlainBackgroundWindows] |
                 Window.IsVisible(MyPVRGuide.xml) | [Window.IsVisible(MyPVRChannels.xml) + !Control.IsVisible(502)]
             ]] |
+            [Window.IsMedia + $EXP[View_Mode_Tall_Expression] + !$EXP[Exp_FlixArt_IsAlways]] |
             Window.IsVisible(favouritesbrowser) | Window.IsVisible(weather) | !String.IsEmpty(Window.Property(Background.HideArtwork))
         ]]]
     </expression>
@@ -236,6 +231,11 @@
 
     <expression name="Exp_InfoDialogs">[Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml)]</expression>
 
+    <!-- The info dialog opens over a view already showing its poster in the same place (View_549_Tall_Poster) -->
+    <expression name="Exp_InfoDialogs_PosterInPlace">[String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),Poster) + ![$EXP[Exp_ListItem_IsPerson] | Window.IsVisible(1190) | Window.IsVisible(1193) | Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)]]</expression>
+    <!-- The music info dialog opens over a view already showing its cover, 250 below its place in the dialog (View_Media_Square_InPlace) -->
+    <expression name="Exp_InfoDialogs_CoverInPlace">[String.IsEqual(Window(Home).Property(InfoPanel.FullSwitch),Square) + ![$EXP[Exp_ListItem_IsPerson] | Window.IsVisible(1190) | Window.IsVisible(1193) | Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)]]</expression>
+
     <expression name="Exp_AllowExpandedContextMenu">[!$EXP[Exp_InfoDialogs] + !Window.IsVisible(1160)]</expression>
 
     <expression name="Exp_PlainBackgroundWindows">[Window.IsVisible(SettingsCategory.xml) | Window.IsVisible(script-skinvariables-skinsettings-generated.xml) | Window.IsVisible(SettingsProfile.xml) | Window.IsVisible(SettingsSystemInfo.xml) | Window.IsVisible(addonbrowser) | Window.IsVisible(filemanager) | Window.IsVisible(1115) | Window.IsVisible(Settings.xml) | Window.IsVisible(eventlog) | Window.IsVisible(SettingsScreenCalibration.xml) | Window.IsVisible(MyMusicPlaylistEditor.xml)]</expression>
@@ -251,6 +251,15 @@
     <expression name="Exp_ListItem_IsSingleLabel">[String.IsEmpty(ListItem.Label2) | String.IsEqual(ListItem.Label2,ListItem.Label)] + String.IsEmpty(ListItem.Property(Event.Description))</expression>
 
     <expression name="Exp_ListItem_HasBanner">[!String.IsEmpty(ListItem.Art(banner)) | !String.IsEmpty(ListItem.Art(season.banner)) | !String.IsEmpty(ListItem.Art(tvshow.banner))]</expression>
+
+    <!-- Image_Poster resolves to poster artwork rather than its icon fallbacks -->
+    <expression name="Exp_ListItem_HasPoster">[!String.IsEmpty(ListItem.Property(override_poster)) | !String.IsEmpty(ListItem.Art(poster)) | !String.IsEmpty(ListItem.Art(season.poster)) | !String.IsEmpty(ListItem.Art(tvshow.poster))]</expression>
+
+    <!-- An episode with its own thumb. Kodi replaces the icon with the fanart or OverlaySpoiler.png when the thumb would be a spoiler -->
+    <expression name="Exp_ListItem_HasEpisodeThumb">[String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.Art(thumb)) + String.IsEqual(ListItem.Icon,ListItem.Art(thumb)) + !String.IsEqual(ListItem.Art(thumb),ListItem.Art(poster)) + !String.IsEqual(ListItem.Art(thumb),ListItem.Art(tvshow.poster))]</expression>
+
+    <!-- Any clearlogo that Image_Clearlogo shows -->
+    <expression name="Exp_ListItem_HasClearlogo">[!String.IsEmpty(ListItem.Art(clearlogo)) | !String.IsEmpty(ListItem.Art(tvshow.clearlogo)) | !String.IsEmpty(ListItem.Art(artist.clearlogo))]</expression>
 
     <!-- Library types that the hub Play action and Browse action overrides apply to -->
     <expression name="Exp_Widget_Action_IsLibraryType">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,artist) | String.IsEqual(ListItem.DBType,album) | String.IsEqual(ListItem.DBType,song)]</expression>
@@ -278,11 +287,13 @@
 
     <expression name="Exp_OSD_PVRChannelSwitch">[VideoPlayer.Content(livetv) + [!String.IsEmpty(PVR.ChannelNumberInput) | Player.ShowInfo]]</expression>
 
+    <expression name="Exp_PVRChannelsOSD_NowPlaying">String.IsEmpty(Container(4000).ListItem.FolderPath)</expression>
+
     <expression name="Exp_OSD_DelayInfo_Timing">[[System.IdleTime(3)] | [System.IdleTime(2) + Skin.String(OSD.AutoOnPause.Delay,2s)] | [System.IdleTime(1) + Skin.String(OSD.AutoOnPause.Delay,1s)] | [System.IdleTime(0) + Skin.String(OSD.AutoOnPause.Delay,0s)]]</expression>
 
     <expression name="Exp_OSD_DelayInfo">[$EXP[Exp_OSD_DelayInfo_Timing] + Skin.String(OSD.AutoOnPause,Info) + Player.Paused + !$EXP[Exp_InfoDialogs]]</expression>
 
-    <expression name="Exp_OSD_QuickInfo">[$EXP[Exp_OSD_PVRChannelSwitch] | Window.IsActive(fullscreeninfo) | $EXP[Exp_OSD_DelayInfo]]</expression>
+    <expression name="Exp_OSD_QuickInfo">!Window.IsVisible(DialogPlayerProcessInfo.xml) + [$EXP[Exp_OSD_PVRChannelSwitch] | Window.IsActive(fullscreeninfo) | $EXP[Exp_OSD_DelayInfo]]</expression>
 
     <expression name="Exp_DialogSlider_AudioDelay">String.IsEqual(Control.GetLabel(10),$LOCALIZE[297])</expression>
     <expression name="Exp_DialogSlider_SubtitleDelay">String.IsEqual(Control.GetLabel(10),$LOCALIZE[22006])</expression>
@@ -306,17 +317,14 @@
     <expression name="Exp_DialogSlider_RulerSpeed">[[!Window.IsVisible(1149) + $EXP[Exp_DialogSlider_LeftScale]] | [Window.IsVisible(1149) + !Player.TempoEnabled]]</expression>
     <expression name="Exp_OSD_StreamRows">[Window.IsVisible(1146) | Window.IsVisible(1147) | Window.IsVisible(1148)]</expression>
     <expression name="Exp_DialogSelect_Standard">[!Window.IsActive(12015) + ![Window.IsDialogTopMost(gamevideofilter) | Window.IsDialogTopMost(gamestretchmode) | Window.IsDialogTopMost(gamesaves) | Window.IsDialogTopMost(gamevideorotation) | Window.IsDialogTopMost(ingamesaves)]]</expression>
-    <expression name="Exp_OSD_DialogSelect">[Window.IsVisible(fullscreenvideo) + Window.IsVisible(DialogSelect.xml) + $EXP[Exp_DialogSelect_Standard]]</expression>
-    <expression name="Exp_OSD_DialogSubtitles">[Window.IsVisible(fullscreenvideo) + Window.IsVisible(DialogSubtitles.xml)]</expression>
     <expression name="Exp_DialogSubtitles_NoResults">Integer.IsEqual(Container(120).NumItems,0)</expression>
-    <expression name="Exp_DialogSubtitles_HasPages">Integer.IsGreater(Container(120).NumPages,1)</expression>
-    <!-- A spotlight dialog other than the topmost one is open, or one stream dialog is switching to another. A dialog opening is topmost, so it only finds the one it opens over.
-         Switching stream dialogs closes the old one first, so the placeholder buttons mark the switch instead -->
-    <expression name="Exp_OSD_SpotlightBelow">[[Window.IsVisible(DialogSettings.xml) + !Window.IsDialogTopMost(DialogSettings.xml)] | [Window.IsVisible(DialogPlayerProcessInfo.xml) + !Window.IsDialogTopMost(DialogPlayerProcessInfo.xml)] | [Window.IsVisible(1146) + !Window.IsDialogTopMost(1146)] | [Window.IsVisible(1147) + !Window.IsDialogTopMost(1147)] | [Window.IsVisible(1148) + !Window.IsDialogTopMost(1148)] | [$EXP[Exp_OSD_DialogSelect] + !Window.IsDialogTopMost(DialogSelect.xml)] | [$EXP[Exp_OSD_DialogSubtitles] + !Window.IsDialogTopMost(DialogSubtitles.xml)] | !String.IsEmpty(Window(Home).Property(OSD.StreamSwitch))]</expression>
-    <expression name="Exp_OSD_SpotlightList">[Window.IsVisible(DialogSettings.xml) | Window.IsVisible(DialogPlayerProcessInfo.xml) | $EXP[Exp_OSD_StreamRows] | $EXP[Exp_OSD_DialogSelect] | $EXP[Exp_OSD_DialogSubtitles]]</expression>
+    <expression name="Exp_OSD_StreamCovered">[Window.IsVisible(DialogSettings.xml) | Window.IsVisible(DialogSubtitles.xml) | [Window.IsVisible(DialogSelect.xml) + $EXP[Exp_DialogSelect_Standard]]]</expression>
+    <!-- Switching between the info and stream card dialogs: buttons 6005-6008 open them once the previous one has closed -->
+    <expression name="Exp_OSD_CardSwitch">Integer.IsGreater(Window(Home).Property(OSD.FocusOnClose),6004)</expression>
+    <!-- Visible rather than active so it covers the close animation -->
+    <expression name="Exp_OSD_CardDialog">[Window.IsVisible(1145) | Window.IsVisible(1146) | Window.IsVisible(1147) | Window.IsVisible(1148) | $EXP[Exp_OSD_CardSwitch]]</expression>
     <expression name="Exp_StreamRow_IsStream">!String.IsEmpty(ListItem.Property(isfolder))</expression>
-    <expression name="Exp_StreamRow_IsProcess">!String.IsEmpty(ListItem.Property(hint))</expression>
-    <expression name="Exp_OSD_HideControls">[Window.IsActive(1140) | Window.IsActive(1141) | Window.IsActive(1142) | Window.IsActive(videobookmarks) | Window.IsActive(pvrosdguide) | Window.IsActive(pvrosdchannels) | Window.IsActive(script-upnext-stillwatching.xml) | Window.IsActive(script-upnext-upnext.xml) | Window.IsActive(script-jellyfin-skip.xml)]</expression>
+    <expression name="Exp_OSD_HideControls">[Window.IsActive(1140) | Window.IsActive(1141) | Window.IsActive(1142) | Window.IsActive(videobookmarks) | Window.IsVisible(DialogPlayerProcessInfo.xml) | Window.IsActive(pvrosdguide) | Window.IsActive(pvrosdchannels) | Window.IsActive(script-upnext-stillwatching.xml) | Window.IsActive(script-upnext-upnext.xml) | Window.IsActive(script-jellyfin-skip.xml)]</expression>
 
     <!-- ==== -->
     <!-- Misc -->
@@ -358,6 +366,7 @@
     <expression name="Exp_HubsWindow_Mode_Combined">[[String.IsEqual(Container(30000).ListItem.Property(window),home) + Skin.String(HomeSwitcher.home.Mode,Combined)] | [String.IsEqual(Container(30000).ListItem.Property(window),1101) + Skin.String(HomeSwitcher.1101.Mode,Combined)] | [String.IsEqual(Container(30000).ListItem.Property(window),1102) + Skin.String(HomeSwitcher.1102.Mode,Combined)] | [String.IsEqual(Container(30000).ListItem.Property(window),1103) + Skin.String(HomeSwitcher.1103.Mode,Combined)] | [String.IsEqual(Container(30000).ListItem.Property(window),1104) + Skin.String(HomeSwitcher.1104.Mode,Combined)] | [String.IsEqual(Container(30000).ListItem.Property(window),1106) + Skin.String(HomeSwitcher.1106.Mode,Combined)] | [String.IsEqual(Container(30000).ListItem.Property(window),1107) + Skin.String(HomeSwitcher.1107.Mode,Combined)] | [String.IsEqual(Container(30000).ListItem.Property(window),1108) + Skin.String(HomeSwitcher.1108.Mode,Combined)] | [String.IsEqual(Container(30000).ListItem.Property(window),1109) + Skin.String(HomeSwitcher.1109.Mode,Combined)]]</expression>
     <expression name="Exp_HubsWindow_Mode_Wall">[[String.IsEqual(Container(30000).ListItem.Property(window),home) + Skin.String(HomeSwitcher.home.Mode,Wall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1101) + Skin.String(HomeSwitcher.1101.Mode,Wall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1102) + Skin.String(HomeSwitcher.1102.Mode,Wall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1103) + Skin.String(HomeSwitcher.1103.Mode,Wall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1104) + Skin.String(HomeSwitcher.1104.Mode,Wall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1106) + Skin.String(HomeSwitcher.1106.Mode,Wall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1107) + Skin.String(HomeSwitcher.1107.Mode,Wall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1108) + Skin.String(HomeSwitcher.1108.Mode,Wall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1109) + Skin.String(HomeSwitcher.1109.Mode,Wall)]]</expression>
     <expression name="Exp_HubsWindow_Mode_Simple">[[String.IsEqual(Container(30000).ListItem.Property(window),home) + Skin.String(HomeSwitcher.home.Mode,Simple)] | [String.IsEqual(Container(30000).ListItem.Property(window),1101) + Skin.String(HomeSwitcher.1101.Mode,Simple)] | [String.IsEqual(Container(30000).ListItem.Property(window),1102) + Skin.String(HomeSwitcher.1102.Mode,Simple)] | [String.IsEqual(Container(30000).ListItem.Property(window),1103) + Skin.String(HomeSwitcher.1103.Mode,Simple)] | [String.IsEqual(Container(30000).ListItem.Property(window),1104) + Skin.String(HomeSwitcher.1104.Mode,Simple)] | [String.IsEqual(Container(30000).ListItem.Property(window),1106) + Skin.String(HomeSwitcher.1106.Mode,Simple)] | [String.IsEqual(Container(30000).ListItem.Property(window),1107) + Skin.String(HomeSwitcher.1107.Mode,Simple)] | [String.IsEqual(Container(30000).ListItem.Property(window),1108) + Skin.String(HomeSwitcher.1108.Mode,Simple)] | [String.IsEqual(Container(30000).ListItem.Property(window),1109) + Skin.String(HomeSwitcher.1109.Mode,Simple)]]</expression>
+    <expression name="Exp_HubsWindow_Mode_Tall">[[String.IsEqual(Container(30000).ListItem.Property(window),home) + Skin.String(HomeSwitcher.home.Mode,Tall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1101) + Skin.String(HomeSwitcher.1101.Mode,Tall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1102) + Skin.String(HomeSwitcher.1102.Mode,Tall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1103) + Skin.String(HomeSwitcher.1103.Mode,Tall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1104) + Skin.String(HomeSwitcher.1104.Mode,Tall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1106) + Skin.String(HomeSwitcher.1106.Mode,Tall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1107) + Skin.String(HomeSwitcher.1107.Mode,Tall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1108) + Skin.String(HomeSwitcher.1108.Mode,Tall)] | [String.IsEqual(Container(30000).ListItem.Property(window),1109) + Skin.String(HomeSwitcher.1109.Mode,Tall)]]</expression>
     <!-- Focused item of the hubs window (1115) has a home layout: enabled Search or hub (Next Aired always uses Standard) -->
     <expression name="Exp_HubsWindow_Item_HasLayout">$EXP[Exp_HubsWindow_Item_Enabled] + [String.IsEqual(Container(30000).ListItem.Property(editmenu),menu=search) | !String.IsEmpty(Container(30000).ListItem.Property(window))]</expression>
     <!-- Focused item of the hubs window (1115) is the Power entry (also when disabled), previewed as the options dialog (1170) -->
@@ -366,6 +375,8 @@
     <expression name="Exp_HubsWindow_Preview_Combined">String.IsEqual(Container(30000).ListItem.Property(editmenu),menu=search) | [$EXP[Exp_HubsWindow_Mode_Combined] + !$EXP[Exp_HubsWindow_Type_NextAired]]</expression>
     <expression name="Exp_HubsWindow_Preview_Wall">$EXP[Exp_HubsWindow_Mode_Wall] + !$EXP[Exp_HubsWindow_Type_NextAired]</expression>
     <expression name="Exp_HubsWindow_Preview_Simple">$EXP[Exp_HubsWindow_Mode_Simple] + !$EXP[Exp_HubsWindow_Type_NextAired]</expression>
+    <!-- Only custom hubs have the Tall layout -->
+    <expression name="Exp_HubsWindow_Preview_Tall">$EXP[Exp_HubsWindow_Mode_Tall] + $EXP[Exp_HubsWindow_Type_Custom]</expression>
     <expression name="Exp_HubsWindow_Item_Enabled">!String.IsEqual(Container(30000).ListItem.Property(disabled),True)</expression>
     <expression name="Exp_HubsWindow_Item_Add">String.IsEqual(Container(30000).ListItem.Property(add),True)</expression>
     <!-- The counter lists an "Add item" placeholder when no hub is disabled, so check its first item -->
@@ -379,7 +390,9 @@
     <!-- A hub can move past its neighbour hub, or across the divider to the other side -->
     <expression name="Exp_HubsWindow_CanMoveUp">!String.IsEmpty(Container(30000).ListItem.Property(url)) + [!String.IsEmpty(Container(30000).ListItemNoWrap(-1).Property(url)) | $EXP[Exp_HubsWindow_DividerAbove]]</expression>
     <expression name="Exp_HubsWindow_CanMoveDown">!String.IsEmpty(Container(30000).ListItem.Property(url)) + [!String.IsEmpty(Container(30000).ListItemNoWrap(1).Property(url)) | $EXP[Exp_HubsWindow_DividerBelow]]</expression>
-    <!-- A menu was saved since the shortcuts editor (1116) opened -->
+    <!-- The last focused list of the open hub is one of its customisable widgets (ids from 501), not the spotlight (301) -->
+    <expression name="Exp_Hubs_HasCustomWidget">[[Window.IsVisible(home) + Skin.String(HomeSwitcher.home.Type,Custom) + Integer.IsGreater(Window(home).Property(TMDbHelper.WidgetContainer),500)] | [Window.IsVisible(1101) + Skin.String(HomeSwitcher.1101.Type,Custom) + Integer.IsGreater(Window(1101).Property(TMDbHelper.WidgetContainer),500)] | [Window.IsVisible(1102) + Skin.String(HomeSwitcher.1102.Type,Custom) + Integer.IsGreater(Window(1102).Property(TMDbHelper.WidgetContainer),500)] | [Window.IsVisible(1103) + Skin.String(HomeSwitcher.1103.Type,Custom) + Integer.IsGreater(Window(1103).Property(TMDbHelper.WidgetContainer),500)] | [Window.IsVisible(1104) + Skin.String(HomeSwitcher.1104.Type,Custom) + Integer.IsGreater(Window(1104).Property(TMDbHelper.WidgetContainer),500)] | [Window.IsVisible(1106) + Skin.String(HomeSwitcher.1106.Type,Custom) + Integer.IsGreater(Window(1106).Property(TMDbHelper.WidgetContainer),500)] | [Window.IsVisible(1107) + Skin.String(HomeSwitcher.1107.Type,Custom) + Integer.IsGreater(Window(1107).Property(TMDbHelper.WidgetContainer),500)] | [Window.IsVisible(1108) + Skin.String(HomeSwitcher.1108.Type,Custom) + Integer.IsGreater(Window(1108).Property(TMDbHelper.WidgetContainer),500)] | [Window.IsVisible(1109) + Skin.String(HomeSwitcher.1109.Type,Custom) + Integer.IsGreater(Window(1109).Property(TMDbHelper.WidgetContainer),500)]]</expression>
+    <!-- A menu was saved since the shortcuts editor (1116) or the hub widget options (1139) opened -->
     <expression name="Exp_Shortcuts_EditedSinceOpen">!String.IsEqual(Window(Home).Property(SkinVariables.ShortcutsNode.Reload),Window(Home).Property(Shortcuts.ReloadOnOpen))</expression>
     <!-- A menu was saved since the window with Action_BuildShortcuts_OnUnLoad opened (separate from 1116, which opens on top of it) -->
     <expression name="Exp_Shortcuts_WindowEditedSinceOpen">!String.IsEqual(Window(Home).Property(SkinVariables.ShortcutsNode.Reload),Window(Home).Property(Shortcuts.WindowReloadOnOpen))</expression>

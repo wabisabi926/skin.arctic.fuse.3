@@ -116,11 +116,7 @@
                     <centertop>50%</centertop>
                     <width>100</width>
                     <height>100</height>
-                    <control type="image">
-                        <bordersize>-4</bordersize>
-                        <include>Texture_Progress_Circle</include>
-                        <aspectratio align="center" aligny="center">keep</aspectratio>
-                    </control>
+                    <include>Texture_Progress_Circle</include>
                 </control>
             </control>
             <include content="Furniture_Busy_FloatingText">
@@ -243,15 +239,11 @@
                             <description>Busy animation</description>
                             <animation effect="rotate" condition="$PARAM[spinspinner]" start="0" end="-360" loop="true" time="2000" center="auto">Conditional</animation>
                             <description>Busy animation</description>
-                            <control type="image">
-                                <bordersize>-4</bordersize>
-                                <include content="Texture_Progress_Circle">
-                                    <param name="progress">$PARAM[progress]</param>
-                                    <param name="flipx">$PARAM[flipspinner]</param>
-                                    <param name="flipy">$PARAM[flipspinner]</param>
-                                </include>
-                                <aspectratio align="center" aligny="center">keep</aspectratio>
-                            </control>
+                            <include content="Texture_Progress_Circle">
+                                <param name="progress">$PARAM[progress]</param>
+                                <param name="flipx">$PARAM[flipspinner]</param>
+                                <param name="flipy">$PARAM[flipspinner]</param>
+                            </include>
                         </include>
                     </control>
                 </control>
@@ -259,7 +251,9 @@
         </definition>
     </include>
 
+    <!-- background: true when icon is artwork instead of an icon shipped with the skin -->
     <include name="Furniture_ItemIcon">
+        <param name="background">false</param>
         <param name="bordersize">0</param>
         <param name="icon_colordiffuse">main_bg_90</param>
         <param name="icon_diffuse">diffuse/circle/provider_circle.png</param>
@@ -289,7 +283,7 @@
                 </control>
                 <control type="image">
                     <aspectratio>keep</aspectratio>
-                    <texture colordiffuse="$PARAM[icon_colordiffuse]" diffuse="$PARAM[icon_diffuse]">$PARAM[icon]</texture>
+                    <texture background="$PARAM[background]" colordiffuse="$PARAM[icon_colordiffuse]" diffuse="$PARAM[icon_diffuse]">$PARAM[icon]</texture>
                     <bordersize>$PARAM[bordersize]</bordersize>
                     <visible>$PARAM[icon_visible]</visible>
                 </control>

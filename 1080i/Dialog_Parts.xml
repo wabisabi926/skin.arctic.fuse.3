@@ -130,7 +130,7 @@
                     <control type="gamecontroller">
                         <width>$PARAM[item_h]</width>
                         <height>$PARAM[item_h]</height>
-                        <texture>$INFO[ListItem.Icon]</texture>
+                        <texture background="true">$INFO[ListItem.Icon]</texture>
                         <controllerid>$INFO[ListItem.Property(game.controllerid)]</controllerid>
                         <peripherallocation>$INFO[ListItem.FilenameAndPath]</peripherallocation>
                         <controllerdiffuse>$VAR[ColorHighlight]</controllerdiffuse>
@@ -140,7 +140,7 @@
                     <control type="gamecontroller">
                         <width>$PARAM[item_h]</width>
                         <height>$PARAM[item_h]</height>
-                        <texture>$INFO[ListItem.Icon]</texture>
+                        <texture background="true">$INFO[ListItem.Icon]</texture>
                         <controllerid>$INFO[ListItem.Property(game.controllerid)]</controllerid>
                         <peripherallocation>$INFO[ListItem.FilenameAndPath]</peripherallocation>
                         <controllerdiffuse>$VAR[ColorHighlight]</controllerdiffuse>
@@ -373,7 +373,7 @@
 
     <include name="Part_CloseButton_Button">
         <control type="button" id="$PARAM[id]">
-            <include>Texture_Circle_Highlight_Focus_V</include>
+            <include>Texture_Circle_Highlight_Focus_H</include>
             <texturenofocus />
             <onclick>$PARAM[onclick]</onclick>
             <include>$PARAM[action_include]</include>
@@ -678,7 +678,7 @@
             <control type="group">
                 <include condition="$PARAM[transparency]">Part_Background_Transparency</include>
                 <control type="image">
-                    <texture border="20">$VAR[Image_SimpleDialogBackground]</texture>
+                    <texture background="true" border="20">$VAR[Image_SimpleDialogBackground]</texture>
                     <include condition="$PARAM[shadow]">Texture_Shadow_80</include>
                 </control>
                 <control type="image">
@@ -700,10 +700,16 @@
                     <texture colordiffuse="dialog_bg_100" border="20">common/dialog.png</texture>
                     <include condition="$PARAM[shadow]">Texture_Shadow_80</include>
                 </control>
-                <control type="image">
+                <include content="Object_Control" condition="$EXP[Exp_TMDbHelper_IsBlur]">
+                    <param name="control">image</param>
                     <fadetime>background_fadetime</fadetime>
-                    <texture border="40" colordiffuse="overlay_hard">$VAR[Image_Current_Background,,-diffuse-20.jpg]</texture>
-                </control>
+                    <texture background="true" border="40" colordiffuse="overlay_hard">$VAR[Image_Current_Background,,-diffuse-20.jpg]</texture>
+                </include>
+                <include content="Object_Image_Pixel_Rounded" condition="!$EXP[Exp_TMDbHelper_IsBlur]">
+                    <param name="texture">$VAR[Image_Current_Foreground]</param>
+                    <param name="colordiffuse">overlay_hard</param>
+                    <param name="fadetime">background_fadetime</param>
+                </include>
             </control>
             <include>Part_Background_Glass_Border</include>
         </definition>
@@ -728,10 +734,10 @@
     </include>
 
     <!-- Tooltip arrow on an edge of a Part_Background dialog, layered like the dialog itself. The arrow param names its mask, edge then position.
-         The layers form a 480 square standing on the edge, so the dialog images scale evenly, and are cut to the arrow by a mask of that square.
+         Each mask spans the dialog edge and points inward.
          They are flipped across the edge so the mask, drawn pointing into the dialog, points out and the edge of the dialog images meets the dialog.
          The images take no border, as a diffuse follows the border slices of its texture rather than the control.
-         Drawn above the dialog, the square overlaps the edge by 1 to hide the dialog outline under the base of the arrow,
+         The arrow overlaps the edge by 1 to hide the dialog outline under the base of the arrow,
          and its own outline runs along the slanted edges only, joining the dialog outline at the base -->
     <include name="Part_Background_Arrow">
         <param name="arrow">top-left</param>
@@ -752,6 +758,23 @@
                 <include content="Part_Background_Arrow_Layers">
                     <param name="mask">$PARAM[mask]</param>
                     <param name="flipy">true</param>
+                    <param name="aligny">bottom</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Mirror the bottom edge across the full panel width. The 720px mask height
+         keeps the bottom 19 pixels of the standard blur at their native scale. -->
+    <include name="Part_Background_Arrow_Edge_bottom">
+        <definition>
+            <control type="group">
+                <bottom>-719</bottom>
+                <height>720</height>
+                <include content="Part_Background_Arrow_Layers">
+                    <param name="mask">$PARAM[mask]</param>
+                    <param name="flipy">true</param>
+                    <param name="aligny">bottom</param>
                 </include>
             </control>
         </definition>
@@ -766,14 +789,18 @@
                 <include content="Part_Background_Arrow_Layers">
                     <param name="mask">$PARAM[mask]</param>
                     <param name="flipx">true</param>
+                    <param name="align">right</param>
                 </include>
             </control>
         </definition>
     </include>
 
+    <!-- align and aligny are opposite to a flip for the pixel tint (Object_Image_Pixel_Fill) -->
     <include name="Part_Background_Arrow_Layers">
         <param name="flipx">false</param>
         <param name="flipy">false</param>
+        <param name="align">left</param>
+        <param name="aligny">top</param>
         <definition>
             <include content="Part_Background_Arrow_Standard" condition="!$EXP[Exp_DialogTheme_IsAdaptive]">
                 <param name="mask">$PARAM[mask].png</param>
@@ -782,6 +809,8 @@
             </include>
             <include content="Part_Background_Arrow_Adaptive" condition="$EXP[Exp_DialogTheme_IsAdaptive]">
                 <param name="mask">$PARAM[mask].png</param>
+                <param name="align">$PARAM[align]</param>
+                <param name="aligny">$PARAM[aligny]</param>
                 <param name="flipx">$PARAM[flipx]</param>
                 <param name="flipy">$PARAM[flipy]</param>
             </include>
@@ -827,13 +856,23 @@
                 <param name="flipx">$PARAM[flipx]</param>
                 <param name="flipy">$PARAM[flipy]</param>
             </include>
-            <include content="Part_Background_Arrow_Layer">
+            <include content="Part_Background_Arrow_Layer" condition="$EXP[Exp_TMDbHelper_IsBlur]">
                 <param name="texture">$VAR[Image_Current_Background,,-diffuse-20.jpg]</param>
                 <param name="diffuse">$PARAM[mask]</param>
                 <param name="colordiffuse">overlay_hard</param>
                 <param name="flipx">$PARAM[flipx]</param>
                 <param name="flipy">$PARAM[flipy]</param>
                 <fadetime>background_fadetime</fadetime>
+            </include>
+            <include content="Object_Image_Pixel_Fill" condition="!$EXP[Exp_TMDbHelper_IsBlur]">
+                <param name="texture">$VAR[Image_Current_Foreground]</param>
+                <param name="diffuse">$PARAM[mask]</param>
+                <param name="colordiffuse">overlay_hard</param>
+                <param name="flipx">$PARAM[flipx]</param>
+                <param name="flipy">$PARAM[flipy]</param>
+                <param name="align">$PARAM[align]</param>
+                <param name="aligny">$PARAM[aligny]</param>
+                <param name="fadetime">background_fadetime</param>
             </include>
         </definition>
     </include>
@@ -843,7 +882,7 @@
         <param name="colordiffuse">ffffffff</param>
         <definition>
             <control type="image">
-                <texture colordiffuse="$PARAM[colordiffuse]" diffuse="$PARAM[diffuse]" flipx="$PARAM[flipx]" flipy="$PARAM[flipy]">$PARAM[texture]</texture>
+                <texture background="true" colordiffuse="$PARAM[colordiffuse]" diffuse="$PARAM[diffuse]" flipx="$PARAM[flipx]" flipy="$PARAM[flipy]">$PARAM[texture]</texture>
                 <nested />
             </control>
         </definition>
@@ -913,7 +952,7 @@
         </control>
         <control type="image">
             <aspectratio>scale</aspectratio>
-            <texture border="4">$INFO[$PARAM[container]ListItem.Icon]</texture>
+            <texture background="true" border="4">$INFO[$PARAM[container]ListItem.Icon]</texture>
             <bordertexture colordiffuse="black" border="20">common/dialog.png</bordertexture>
             <bordersize>20</bordersize>
         </control>
@@ -929,7 +968,7 @@
         </control>
         <control type="image">
             <aspectratio>scale</aspectratio>
-            <texture border="4">$INFO[$PARAM[container]ListItem.Art(screenshot)]</texture>
+            <texture background="true" border="4">$INFO[$PARAM[container]ListItem.Art(screenshot)]</texture>
             <bordertexture colordiffuse="black" border="20">common/dialog.png</bordertexture>
             <bordersize>20</bordersize>
         </control>
