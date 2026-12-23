@@ -272,6 +272,15 @@
                 "$LOCALIZE[14086]"
             ]
         },
+        "playback_trailers": {
+            "label": "$LOCALIZE[31482]",
+            "category": "playback",
+            "icon": "special://skin/extras/icons/trailer.png",
+            "direct": true,
+            "tags": [
+                "$LOCALIZE[14086]"
+            ]
+        },
         "seasonal_seasonal_themes": {
             "label": "$LOCALIZE[31610]",
             "category": "tools",
@@ -760,6 +769,18 @@
                 "$LOCALIZE[39123]"
             ]
         },
+        "interface_customise_widget": {
+            "label": "$LOCALIZE[31316]",
+            "control": "radiobutton",
+            "group": "interface_context_menu",
+            "description": "$LOCALIZE[31683]",
+            "selected": "!Skin.HasSetting(ContextMenu.DisableCustomiseWidget)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(ContextMenu.DisableCustomiseWidget)"
+                }
+            ]
+        },
         "interface_scroll_textboxes": {
             "label": "$LOCALIZE[31246]",
             "control": "radiobutton",
@@ -1095,23 +1116,6 @@
                 "$LOCALIZE[31174]"
             ]
         },
-        "widgets_empty_widgets": {
-            "label": "$LOCALIZE[31519]",
-            "control": "button",
-            "group": "widgets_widgets",
-            "description": "$LOCALIZE[31683]",
-            "label2": "$VAR[Label_Settings_WidgetNoResults]",
-            "onclick": [
-                {
-                    "action": "Skin.Reset(Widgets.DisableNoResultsItem)",
-                    "condition": "Skin.HasSetting(Widgets.DisableNoResultsItem)"
-                },
-                {
-                    "action": "RunScript(script.skinvariables,run_dialog=yesno,\"heading=$LOCALIZE[31519]\",\"message=[B][COLOR=red][UPPERCASE]$LOCALIZE[14117][/UPPERCASE][/B][/COLOR] - $LOCALIZE[31522] $LOCALIZE[31524] $LOCALIZE[31523]\",yeslabel=$LOCALIZE[31162],nolabel=$LOCALIZE[222],defaultbutton=10,\"executebuiltin=Skin.SetBool(Widgets.DisableNoResultsItem)\")",
-                    "condition": "!Skin.HasSetting(Widgets.DisableNoResultsItem)"
-                }
-            ]
-        },
         "widgets_play_action": {
             "label": "$LOCALIZE[31927]",
             "control": "button",
@@ -1420,27 +1424,11 @@
                 }
             ]
         },
-        "details_text_labels": {
-            "label": "$LOCALIZE[31292]",
-            "control": "button",
-            "group": "details_subline",
-            "description": "$LOCALIZE[31671]",
-            "label2": "$VAR[Label_Settings_TextViewMode]",
-            "onclick": [
-                {
-                    "action": "Skin.ToggleSetting(View.UseDetailedListLabels)"
-                }
-            ],
-            "tags": [
-                "$LOCALIZE[31808]"
-            ]
-        },
         "details_movie_subline": {
             "label": "$LOCALIZE[342]",
             "control": "button",
             "group": "details_subline",
             "description": "$LOCALIZE[31997]",
-            "visible": "Skin.HasSetting(View.UseDetailedListLabels)",
             "label2": "$VAR[Label_Setting_Subline_Movies]",
             "onclick": [
                 {
@@ -1458,7 +1446,6 @@
             "control": "button",
             "group": "details_subline",
             "description": "$LOCALIZE[31998]",
-            "visible": "Skin.HasSetting(View.UseDetailedListLabels)",
             "label2": "$VAR[Label_Setting_Subline_TVShow]",
             "onclick": [
                 {
@@ -1476,7 +1463,6 @@
             "control": "button",
             "group": "details_subline",
             "description": "$LOCALIZE[31999]",
-            "visible": "Skin.HasSetting(View.UseDetailedListLabels)",
             "label2": "$VAR[Label_Setting_Subline_Season]",
             "onclick": [
                 {
@@ -1710,6 +1696,18 @@
             ],
             "tags": [
                 "$LOCALIZE[39123]"
+            ]
+        },
+        "playback_trailer_fullscreen": {
+            "label": "$LOCALIZE[31292]",
+            "control": "radiobutton",
+            "group": "playback_trailers",
+            "description": "$LOCALIZE[31317]",
+            "selected": "Skin.HasSetting(Trailer.Fullscreen)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(Trailer.Fullscreen)"
+                }
             ]
         },
         "seasonal_enabled": {

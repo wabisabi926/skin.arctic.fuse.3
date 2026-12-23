@@ -619,7 +619,6 @@
     <include name="Layout_PVRGuide_Channels">
         <param name="detailed">false</param>
         <param name="selected">false</param>
-        <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
         <param name="bottom">0</param>
         <param name="right">20</param>
         <definition>
@@ -640,15 +639,6 @@
                         <include content="Object_InfoCircle" condition="!$PARAM[selected]">
                             <param name="name">$INFO[ListItem.ChannelNumberLabel,$LOCALIZE[19029] ,]</param>
                             <param name="role">$INFO[ListItem.ChannelName]</param>
-                            <param name="include_labels">$PARAM[include_detailed_labels]</param>
-                            <control type="label">
-                                <font>font_mini</font>
-                                <label>$INFO[ListItem.Label]</label>
-                                <align>left</align>
-                                <left>80</left>
-                                <textcolor>main_fg_70</textcolor>
-                                <visible>![$PARAM[include_detailed_labels]]</visible>
-                            </control>
                             <include content="Object_InfoCircle_Image">
                                 <param name="colordiffuse">main_bg_90</param>
                                 <param name="icon">common/white.png</param>
@@ -666,15 +656,6 @@
                             <param name="role">$INFO[ListItem.ChannelName]</param>
                             <param name="textcolor_top">$VAR[ColorSelected]</param>
                             <param name="textcolor_sub">$VAR[ColorSelected]</param>
-                            <param name="include_labels">$PARAM[include_detailed_labels]</param>
-                            <control type="label">
-                                <font>font_mini</font>
-                                <label>$INFO[ListItem.Label]</label>
-                                <align>left</align>
-                                <left>80</left>
-                                <include>Color_SelectedText</include>
-                                <visible>![$PARAM[include_detailed_labels]]</visible>
-                            </control>
                             <include content="Object_InfoCircle_Image">
                                 <param name="colordiffuse">main_bg_90</param>
                                 <param name="icon">common/white.png</param>
@@ -764,7 +745,6 @@
         <param name="detailed">false</param>
         <param name="selected">false</param>
         <param name="affix" />
-        <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
         <definition>
 
             <include content="Object_Control" condition="!$PARAM[selected]">
@@ -772,7 +752,7 @@
                 <texture colordiffuse="main_fg_30" border="40">pvr/progressline-programs.png</texture>
             </include>
 
-            <include content="Object_InfoCircle_Text_Top" condition="$PARAM[include_detailed_labels]">
+            <include content="Object_InfoCircle_Text_Top">
                 <include condition="$PARAM[selected]">Color_SelectedText</include>
                 <label>$INFO[ListItem.$PARAM[affix]Title]</label>
                 <textcolor>main_fg_90</textcolor>
@@ -781,7 +761,7 @@
                 <right>40</right>
             </include>
 
-            <include content="Object_InfoCircle_Text_Sub" condition="$PARAM[include_detailed_labels]">
+            <include content="Object_InfoCircle_Text_Sub">
                 <include condition="$PARAM[selected]">Color_SelectedText</include>
                 <label>$INFO[ListItem.$PARAM[affix]Genre]</label>
                 <textcolor>main_fg_70</textcolor>
@@ -790,23 +770,12 @@
                 <right>40</right>
             </include>
 
-            <control type="label">
-                <font>font_mini</font>
-                <label>$INFO[ListItem.$PARAM[affix]Title]</label>
-                <align>left</align>
-                <left>40</left>
-                <right>40</right>
-                <include condition="$PARAM[selected]">Color_SelectedText</include>
-                <textcolor>main_fg_70</textcolor>
-                <visible>![$PARAM[include_detailed_labels]]</visible>
-            </control>
         </definition>
     </include>
 
     <include name="Layout_PVRGuide_Programs">
         <param name="detailed">false</param>
         <param name="selected">false</param>
-        <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
         <param name="border">40,0,40,0</param>
         <param name="border_genre">40,0,40,0</param>
         <param name="left">0</param>
@@ -847,7 +816,7 @@
             </include>
 
             <!-- No Indicator Text -->
-            <include content="Object_InfoCircle_Text_Top" condition="$PARAM[include_detailed_labels]">
+            <include content="Object_InfoCircle_Text_Top">
                 <param name="id">1</param>
                 <include condition="$PARAM[selected] + false">Color_SelectedText</include>
                 <label>$VAR[Label_PVRPrograms]</label>
@@ -857,7 +826,7 @@
                 <right>40</right>
                 <visible>![ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
             </include>
-            <include content="Object_InfoCircle_Text_Sub" condition="$PARAM[include_detailed_labels]">
+            <include content="Object_InfoCircle_Text_Sub">
                 <param name="id">1</param>
                 <include condition="$PARAM[selected] + false">Color_SelectedText</include>
                 <label>$INFO[ListItem.Genre]</label>
@@ -867,20 +836,9 @@
                 <right>40</right>
                 <visible>![ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
             </include>
-            <control type="label" id="1">
-                <font>font_mini</font>
-                <label>$INFO[ListItem.Label]</label>
-                <align>left</align>
-                <left>$PARAM[left_text]</left>
-                <right>40</right>
-                <include condition="$PARAM[selected] + false">Color_SelectedText</include>
-                <textcolor>main_fg_70</textcolor>
-                <visible>![$PARAM[include_detailed_labels]]</visible>
-                <visible>![ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
-            </control>
 
             <!-- Indicator Text -->
-            <include content="Object_InfoCircle_Text_Top" condition="$PARAM[include_detailed_labels]">
+            <include content="Object_InfoCircle_Text_Top">
                 <param name="id">1</param>
                 <include condition="$PARAM[selected] + false">Color_SelectedText</include>
                 <label>$VAR[Label_PVRPrograms]</label>
@@ -890,7 +848,7 @@
                 <right>40</right>
                 <visible>[ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
             </include>
-            <include content="Object_InfoCircle_Text_Sub" condition="$PARAM[include_detailed_labels]">
+            <include content="Object_InfoCircle_Text_Sub">
                 <param name="id">1</param>
                 <include condition="$PARAM[selected] + false">Color_SelectedText</include>
                 <label>$INFO[ListItem.Genre]</label>
@@ -900,17 +858,6 @@
                 <right>40</right>
                 <visible>[ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
             </include>
-            <control type="label" id="1">
-                <font>font_mini</font>
-                <label>$INFO[ListItem.Label]</label>
-                <align>left</align>
-                <left>$PARAM[left_text_slide]</left>
-                <right>40</right>
-                <include condition="$PARAM[selected] + false">Color_SelectedText</include>
-                <textcolor>main_fg_70</textcolor>
-                <visible>![$PARAM[include_detailed_labels]]</visible>
-                <visible>[ListItem.IsRecording | ListItem.HasTimer | [ListItem.IsPlayable + !Skin.HasSetting(Indicator.DisablePVRGuideCatchUp)]]</visible>
-            </control>
 
             <control type="group">
                 <left>$PARAM[left_text]</left>
@@ -1163,13 +1110,12 @@
         <param name="selected">false</param>
         <param name="right">0</param>
         <param name="visible">true</param>
-        <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
         <definition>
             <control type="group">
                 <right>$PARAM[right]</right>
                 <visible>$PARAM[visible]</visible>
                 <control type="group">
-                    <visible>[$PARAM[include_detailed_labels]] + $EXP[Exp_ListItem_HasMediaListDetails]</visible>
+                    <visible>$EXP[Exp_ListItem_HasMediaListDetails]</visible>
                     <include content="Object_InfoCircle_Text_Top">
                         <left>80</left>
                         <include condition="$PARAM[selected]">Color_SelectedText</include>
@@ -1190,7 +1136,7 @@
                     <left>80</left>
                     <include condition="$PARAM[selected]">Color_SelectedText</include>
                     <textcolor>main_fg_70</textcolor>
-                    <visible>![[$PARAM[include_detailed_labels]] + $EXP[Exp_ListItem_HasMediaListDetails]]</visible>
+                    <visible>![$EXP[Exp_ListItem_HasMediaListDetails]]</visible>
                 </control>
             </control>
         </definition>
@@ -1201,7 +1147,6 @@
         <param name="selected">false</param>
         <param name="variation">false</param>
         <param name="misc">0</param>
-        <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
         <definition>
             <control type="group">
                 <left>$PARAM[misc]</left>
@@ -1261,26 +1206,20 @@
                             <param name="selected">$PARAM[selected]</param>
                             <param name="right">200</param>
                             <param name="visible">$EXP[Exp_ListItem_HasMediaListColumns]</param>
-                            <param name="include_detailed_labels">$PARAM[include_detailed_labels]</param>
                         </include>
                         <include content="Layout_MediaList_Text" condition="![$PARAM[variation]] + $PARAM[detailed]">
                             <param name="selected">$PARAM[selected]</param>
                             <param name="right">120</param>
                             <param name="visible">$EXP[Exp_ListItem_HasMediaListColumns]</param>
-                            <param name="include_detailed_labels">$PARAM[include_detailed_labels]</param>
                         </include>
                         <include content="Layout_MediaList_Text">
                             <param name="selected">$PARAM[selected]</param>
                             <param name="visible">$PARAM[variation] | ![$EXP[Exp_ListItem_HasMediaListColumns]]</param>
-                            <param name="include_detailed_labels">$PARAM[include_detailed_labels]</param>
                         </include>
                         <control type="label">
                             <right>120</right>
                             <font>font_mini</font>
                             <include condition="$PARAM[selected]">Color_SelectedText</include>
-                            <include content="Object_Label" condition="$PARAM[include_detailed_labels]">
-                                <param name="label">$VAR[Label_MediaList_Year_DetailedLabels]</param>
-                            </include>
                             <label>$VAR[Label_MediaList_Year]</label>
                             <align>right</align>
                             <visible>![$PARAM[detailed]]</visible>
@@ -2076,7 +2015,6 @@
                 <param name="textcolor">main_fg</param>
                 <param name="fade">true</param>
                 <param name="fade_texture">common/poster_fade_br.png</param>
-                <param name="include_detailed_labels">true</param>
             </include>
         </control>
     </include>
@@ -2102,7 +2040,6 @@
                 <param name="textcolor">main_fg</param>
                 <param name="fade">true</param>
                 <param name="fade_texture">common/poster_fade_br.png</param>
-                <param name="include_detailed_labels">true</param>
             </include>
         </definition>
     </include>
@@ -2690,7 +2627,6 @@
 
     <include name="Layout_Poster">
         <param name="detailed">false</param>
-        <param name="include_detailed_labels">true</param>
         <param name="selected">false</param>
         <param name="indicator">true</param>
         <param name="diffuse">diffuse/poster_w217_h310.png</param>
@@ -2733,7 +2669,6 @@
                     <param name="affix">$PARAM[affix]</param>
                     <param name="textcolor">main_fg</param>
                     <param name="fade">true</param>
-                    <param name="include_detailed_labels">$PARAM[include_detailed_labels]</param>
                     <param name="use_label2">$PARAM[use_label2]</param>
                 </include>
 
@@ -2792,7 +2727,6 @@
                 <param name="item_w">$PARAM[item_w]</param>
                 <param name="item_h">$PARAM[item_h]</param>
                 <param name="detailed">true</param>
-                <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
                 <param name="indicator">$PARAM[indicator]</param>
                 <param name="diffuse">$PARAM[diffuse]</param>
                 <param name="icon">$PARAM[icon]</param>
@@ -2900,7 +2834,7 @@
         </definition>
     </include>
 
-    <!-- Shelf spine: spine art as is, otherwise the episode thumb, keyart or textless fanart behind the clearlogo turned on its side (ListItem.Label without one) and the year -->
+    <!-- Shelf spine: spine art as is, otherwise the episode thumb, keyart or textless fanart behind the clearlogo turned on its side (ListItem.Label without one) and the year, or the season and episode number -->
     <!-- The focused item uses Layout_Poster (List_Shelf_Row), so the spine is never selected -->
     <include name="Layout_Shelf">
         <param name="indicator">true</param>
@@ -2931,14 +2865,14 @@
                         <param name="offset">view_poster_itemlayout_w</param>
                     </include>
                 </control>
+                <!-- Level with the main label on the focused card (Layout_Labels) -->
                 <control type="label">
-                    <bottom>28</bottom>
-                    <height>30</height>
+                    <include>Dimension_Object_InfoCircle_Text_Top</include>
                     <align>center</align>
                     <aligny>center</aligny>
                     <font>font_tiny_bold</font>
-                    <textcolor>main_fg_70</textcolor>
-                    <label>$INFO[ListItem.Year]</label>
+                    <textcolor>main_fg_90</textcolor>
+                    <label>$VAR[Label_Shelf_Year]</label>
                 </control>
                 <!-- Spines centre the indicator as there is no room for the usual right indent -->
                 <include content="Object_Indicator" condition="$PARAM[indicator]">
@@ -3371,7 +3305,6 @@
         <param name="fade">false</param>
         <param name="fade_texture">common/poster_fade.png</param>
         <param name="selected">false</param>
-        <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
         <param name="use_label">false</param>
         <param name="use_label2">false</param>
         <param name="label">$INFO[ListItem.Label]</param>
@@ -3415,7 +3348,7 @@
                         <align>left</align>
                         <include condition="$PARAM[selected]">Color_SelectedText</include>
                         <textcolor>main_fg_70</textcolor>
-                        <visible>![[$PARAM[include_detailed_labels]] + $EXP[Exp_ListItem_HasLowerDetails]]</visible>
+                        <visible>![$EXP[Exp_ListItem_HasLowerDetails]]</visible>
                     </include>
                     <include content="Object_Control" condition="$PARAM[use_label]">
                         <param name="control">label</param>
@@ -3430,11 +3363,11 @@
                         <align>left</align>
                         <include condition="$PARAM[selected]">Color_SelectedText</include>
                         <textcolor>main_fg_70</textcolor>
-                        <visible>![[$PARAM[include_detailed_labels]] + $EXP[Exp_ListItem_HasLowerDetails]]</visible>
+                        <visible>![$EXP[Exp_ListItem_HasLowerDetails]]</visible>
                     </include>
 
                     <control type="group">
-                        <visible>[$PARAM[include_detailed_labels]] + $EXP[Exp_ListItem_HasLowerDetails]</visible>
+                        <visible>$EXP[Exp_ListItem_HasLowerDetails]</visible>
 
                         <control type="group">
                             <include content="Object_InfoCircle_Text_Top">
@@ -3490,7 +3423,6 @@
         <!-- Focused items sit on the highlight backing, so the labels take the selected text colour -->
         <param name="selected">false</param>
         <param name="centred">true</param>
-        <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
         <definition>
             <control type="group">
                 <include content="Object_Visible" condition="$PARAM[include_generic] + $EXP[Exp_Generic_HasLabel]">
@@ -3500,7 +3432,6 @@
                 <include content="Layout_Labels">
                     <param name="panel">$PARAM[centred]</param>
                     <param name="top">20</param>
-                    <param name="include_detailed_labels">$PARAM[include_detailed_labels]</param>
                     <param name="selected">$PARAM[selected]</param>
                     <param name="left">20</param>
                     <param name="right">20</param>
@@ -3514,102 +3445,60 @@
         </definition>
     </include>
 
-    <!-- Stream card top row: the language flag with the radio circle at the right edge. Custom items show their icon instead -->
-    <include name="Layout_StreamCard_Badge">
+    <!-- Title over detail, or the title centred when there is no detail. Placed beside the tag and value labels in one group, so Kodi shortens the title or detail only where they meet those right aligned labels -->
+    <include name="Layout_StreamRow_Text">
+        <param name="left">0</param>
         <definition>
-            <control type="group">
-                <height>60</height>
-                <control type="group">
-                    <visible>$EXP[Exp_StreamRow_IsStream]</visible>
-                    <control type="image">
-                        <width>90</width>
-                        <aspectratio align="left">keep</aspectratio>
-                        <texture fallback="flags/color/language/unk.png">$INFO[ListItem.Property(language),flags/color/language/,.png]</texture>
-                    </control>
-                    <control type="group">
-                        <right>14</right>
-                        <width>0</width>
-                        <include content="Part_List_Checkmark" condition="$PARAM[selected]">
-                            <param name="colordiffuse_off">$VAR[ColorSelected]</param>
-                            <param name="colordiffuse_on">$VAR[ColorSelected]</param>
-                            <param name="selected">[!String.IsEmpty(ListItem.Property(iscurrent)) + $PARAM[misc]]</param>
-                        </include>
-                        <include content="Part_List_Checkmark" condition="!$PARAM[selected]">
-                            <param name="colordiffuse_off">main_fg_70</param>
-                            <param name="colordiffuse_on">main_fg_100</param>
-                            <param name="selected">[!String.IsEmpty(ListItem.Property(iscurrent)) + $PARAM[misc]]</param>
-                        </include>
-                    </control>
-                </control>
-                <control type="image">
-                    <left>-10</left>
-                    <width>60</width>
-                    <aspectratio align="left">keep</aspectratio>
-                    <include condition="$PARAM[selected]">Color_SelectedImage</include>
-                    <colordiffuse>main_fg_90</colordiffuse>
-                    <texture>$INFO[ListItem.Icon]</texture>
-                    <visible>!$EXP[Exp_StreamRow_IsStream]</visible>
-                </control>
+            <include content="Layout_StreamRow_Title">
+                <param name="selected">$PARAM[selected]</param>
+                <param name="left">$PARAM[left]</param>
+                <param name="top">10</param>
+                <param name="height">30</param>
+                <param name="visible">$PARAM[visible] + ![$PARAM[no_detail]]</param>
+            </include>
+            <include content="Layout_StreamRow_Title">
+                <param name="selected">$PARAM[selected]</param>
+                <param name="left">$PARAM[left]</param>
+                <param name="top">0</param>
+                <param name="height">80</param>
+                <param name="visible">$PARAM[visible] + $PARAM[no_detail]</param>
+            </include>
+            <control type="label">
+                <include condition="$PARAM[selected]">Color_SelectedText</include>
+                <left>$PARAM[left]</left>
+                <right>0</right>
+                <top>40</top>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>font_tiny</font>
+                <textcolor>main_fg_70</textcolor>
+                <label>$VAR[Label_StreamRow_Detail]</label>
+                <visible>$PARAM[visible]</visible>
             </control>
         </definition>
     </include>
 
-    <!-- Stream card stats, in the Process_Stat style of the player process info cards.
-         Streams show their title, then codec and channels on the bottom row. Custom items show their value, then their detail, each under the label the item sets in its valuelabel and detaillabel properties -->
-    <include name="Layout_StreamCard_Stats">
+    <include name="Layout_StreamRow_Title">
         <definition>
-            <include content="Process_Stat">
-                <param name="label">$LOCALIZE[369]</param>
-                <param name="value">$INFO[ListItem.Label2]</param>
-                <param name="info">ListItem.Label2</param>
-                <param name="selected">$PARAM[selected]</param>
-                <top>150</top>
-                <height>50</height>
-                <visible>$EXP[Exp_StreamRow_IsStream]</visible>
-            </include>
-            <include content="Process_Stat">
-                <param name="label">$LOCALIZE[21446]</param>
-                <param name="value">$VAR[Label_ListItem_StreamCodec]</param>
-                <param name="info">ListItem.Property(codec)</param>
-                <param name="selected">$PARAM[selected]</param>
-                <bottom>0</bottom>
-                <height>50</height>
-                <visible>$EXP[Exp_StreamRow_IsStream]</visible>
-            </include>
-            <include content="Process_Stat">
-                <param name="label">$LOCALIZE[14301]</param>
-                <param name="value">$VAR[Label_ListItem_StreamChannels]</param>
-                <param name="info">ListItem.Property(channels)</param>
-                <param name="align">right</param>
-                <param name="selected">$PARAM[selected]</param>
-                <bottom>0</bottom>
-                <height>50</height>
-                <visible>$EXP[Exp_StreamRow_IsStream]</visible>
-            </include>
-            <include content="Process_Stat">
-                <param name="label">$INFO[ListItem.Property(valuelabel)]</param>
-                <param name="value">$INFO[ListItem.Label]</param>
-                <param name="info">ListItem.Label</param>
-                <param name="selected">$PARAM[selected]</param>
-                <top>150</top>
-                <height>50</height>
-                <visible>!$EXP[Exp_StreamRow_IsStream]</visible>
-            </include>
-            <include content="Process_Stat">
-                <param name="label">$INFO[ListItem.Property(detaillabel)]</param>
-                <param name="value">$INFO[ListItem.Property(detail)]</param>
-                <param name="info">ListItem.Property(detail)</param>
-                <param name="selected">$PARAM[selected]</param>
-                <bottom>0</bottom>
-                <height>50</height>
-                <visible>!$EXP[Exp_StreamRow_IsStream]</visible>
-            </include>
+            <control type="label">
+                <include condition="$PARAM[selected]">Color_SelectedText</include>
+                <left>$PARAM[left]</left>
+                <right>0</right>
+                <top>$PARAM[top]</top>
+                <height>$PARAM[height]</height>
+                <aligny>center</aligny>
+                <font>font_main_bold</font>
+                <textcolor>main_fg_100</textcolor>
+                <label>$VAR[Label_StreamRow_Title]</label>
+                <visible>$PARAM[visible]</visible>
+            </control>
         </definition>
     </include>
 
-    <!-- Player stream card at poster height: flag and radio circle or the item's icon, the title with the status tags over a divider, then stats. Backed and highlighted like the player process info cards.
+    <!-- OSD list row: radio circle and flag for streams or the item's icon, title over the detail, and tags or the item's value on the right.
+         Custom items use label2 for the title, label for the value, and the detail and tags properties.
          misc: condition that the current stream is switched on (subtitles can be off) -->
-    <include name="Layout_StreamCard">
+    <include name="Layout_StreamRow">
         <param name="selected">false</param>
         <param name="misc">true</param>
         <definition>
@@ -3617,63 +3506,76 @@
                 <width>$PARAM[item_w]</width>
                 <height>$PARAM[item_h]</height>
 
-                <include content="Object_ItemBack">
-                    <param name="selected">$PARAM[selected]</param>
-                </include>
                 <include content="Object_Control" condition="$PARAM[selected]">
                     <param name="control">image</param>
-                    <include content="Texture_Box_Highlight_V">
-                        <param name="variant">-backing</param>
-                    </include>
+                    <include>Texture_Menu_Highlight_H</include>
                 </include>
 
                 <control type="group">
-                    <left>30</left>
-                    <right>30</right>
-                    <top>20</top>
-                    <bottom>20</bottom>
-                    <include content="Layout_StreamCard_Badge">
-                        <param name="selected">$PARAM[selected]</param>
-                        <param name="misc">$PARAM[misc]</param>
+                    <left>60</left>
+                    <width>0</width>
+                    <visible>$EXP[Exp_StreamRow_IsStream]</visible>
+                    <include content="Part_List_Checkmark" condition="$PARAM[selected]">
+                        <param name="colordiffuse_off">$VAR[ColorSelected]</param>
+                        <param name="colordiffuse_on">$VAR[ColorSelected]</param>
+                        <param name="selected">[!String.IsEmpty(ListItem.Property(iscurrent)) + $PARAM[misc]]</param>
                     </include>
-                    <control type="label">
-                        <top>70</top>
-                        <height>40</height>
-                        <font>font_midi_bold</font>
-                        <include condition="$PARAM[selected]">Color_SelectedText</include>
-                        <textcolor>main_fg_100</textcolor>
-                        <label>$VAR[Label_StreamCard_Title]</label>
-                    </control>
-                    <!-- Streams put their status tags beside the short language code. Custom items put their own tags on the bottom row -->
-                    <include content="Object_Tags">
-                        <param name="label">$VAR[Label_StreamRow_Status]</param>
-                        <param name="selected">$PARAM[selected]</param>
-                        <param name="align">right</param>
-                        <top>70</top>
-                        <height>40</height>
-                        <visible>$EXP[Exp_StreamRow_IsStream]</visible>
-                    </include>
-                    <include content="Object_Tags">
-                        <param name="label">$INFO[ListItem.Property(tags)]</param>
-                        <param name="selected">$PARAM[selected]</param>
-                        <param name="align">right</param>
-                        <bottom>0</bottom>
-                        <height>50</height>
-                        <visible>!$EXP[Exp_StreamRow_IsStream]</visible>
-                    </include>
-                    <control type="image">
-                        <top>120</top>
-                        <height>1</height>
-                        <include content="Color_SelectedImage" condition="$PARAM[selected]">
-                            <param name="variant">_30</param>
-                        </include>
-                        <colordiffuse>main_fg_12</colordiffuse>
-                        <texture>common/white.png</texture>
-                    </control>
-                    <include content="Layout_StreamCard_Stats">
-                        <param name="selected">$PARAM[selected]</param>
+                    <include content="Part_List_Checkmark" condition="!$PARAM[selected]">
+                        <param name="colordiffuse_off">main_fg_70</param>
+                        <param name="colordiffuse_on">main_fg_100</param>
+                        <param name="selected">[!String.IsEmpty(ListItem.Property(iscurrent)) + $PARAM[misc]]</param>
                     </include>
                 </control>
+                <control type="image">
+                    <left>90</left>
+                    <centertop>50%</centertop>
+                    <width>60</width>
+                    <height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture fallback="flags/color/language/unk.png">$INFO[ListItem.Property(language),flags/color/language/,.png]</texture>
+                    <visible>$EXP[Exp_StreamRow_IsStream]</visible>
+                </control>
+                <control type="image">
+                    <include condition="$PARAM[selected]">Color_SelectedImage</include>
+                    <left>40</left>
+                    <centertop>50%</centertop>
+                    <width>40</width>
+                    <height>40</height>
+                    <bordersize>-8</bordersize>
+                    <aspectratio>keep</aspectratio>
+                    <colordiffuse>main_fg_100</colordiffuse>
+                    <texture>$INFO[ListItem.Icon]</texture>
+                    <visible>!$EXP[Exp_StreamRow_IsStream]</visible>
+                </control>
+
+                <!-- Custom items have no flag, so their text starts in its space -->
+                <include content="Object_Tags">
+                    <param name="label">$VAR[Label_StreamRow_Tags]</param>
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="align">right</param>
+                    <left>100</left>
+                    <right>40</right>
+                    <include content="Layout_StreamRow_Text">
+                        <param name="selected">$PARAM[selected]</param>
+                        <param name="left">60</param>
+                        <param name="visible">$EXP[Exp_StreamRow_IsStream]</param>
+                        <param name="no_detail">String.IsEmpty(ListItem.Label2)</param>
+                    </include>
+                    <include content="Layout_StreamRow_Text">
+                        <param name="selected">$PARAM[selected]</param>
+                        <param name="visible">!$EXP[Exp_StreamRow_IsStream]</param>
+                        <param name="no_detail">String.IsEmpty(ListItem.Property(detail))</param>
+                    </include>
+                    <control type="label">
+                        <include condition="$PARAM[selected]">Color_SelectedText</include>
+                        <align>right</align>
+                        <aligny>center</aligny>
+                        <font>font_main_bold</font>
+                        <textcolor>main_fg_100</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>!$EXP[Exp_StreamRow_IsStream]</visible>
+                    </control>
+                </include>
             </control>
         </definition>
     </include>
@@ -3695,7 +3597,6 @@
         <!-- The default icon tile fills the whole panel like a poster when its style carries the title -->
         <param name="panel_generic_diffuse">diffuse/landscape_w410_h310.png</param>
         <param name="panel_bottom">40</param>
-        <param name="include_detailed_labels">Skin.HasSetting(View.UseDetailedListLabels)</param>
         <!-- Showcase: the plot below the labels, which then sit at the top of a full size panel instead of centred in it -->
         <param name="plot">false</param>
         <definition>
@@ -3763,7 +3664,6 @@
                     <param name="affix">$PARAM[affix]</param>
                     <param name="textcolor">$PARAM[textcolor]</param>
                     <param name="use_label2">$PARAM[use_label2]</param>
-                    <param name="include_detailed_labels">$PARAM[include_detailed_labels]</param>
                 </include>
 
                 <include content="Layout_Landscape_Plot" condition="![$PARAM[detailed]] + ![$PARAM[panel]] + $PARAM[plot]">
@@ -3779,7 +3679,6 @@
                     <param name="affix">$PARAM[affix]</param>
                     <param name="textcolor">$PARAM[textcolor]</param>
                     <param name="use_label2">$PARAM[use_label2]</param>
-                    <param name="include_detailed_labels">$PARAM[include_detailed_labels]</param>
                     <param name="centred">![$PARAM[plot]]</param>
                     <include content="Layout_Landscape_Plot" condition="$PARAM[plot]">
                         <param name="item_h">$PARAM[item_h]</param>
