@@ -1385,6 +1385,10 @@ msgctxt "#31291"
 msgid "Search for movies$COMMA tvshows$COMMA and more."
 msgstr "搜索电影$COMMA 电视剧$COMMA 等更多内容。"
 
+msgctxt "#31292"
+msgid "Fullscreen trailers"
+msgstr "全屏播放预告片"
+
 msgctxt "#31293"
 msgid "Cast and more info"
 msgstr "演员表及更多信息"
@@ -1499,6 +1503,10 @@ msgstr "对此小组件的更改在重建小组件后才会生效。立即重建
 msgctxt "#31316"
 msgid "Customise widget"
 msgstr "自定义小组件"
+
+msgctxt "#31317"
+msgid "Play trailers in the fullscreen video player instead of the trailer dialog."
+msgstr "在全屏视频播放器中播放预告片，而非使用预告片对话框。"
 
 msgctxt "#31319"
 msgid "View"
@@ -2255,30 +2263,10 @@ msgctxt "#31517"
 msgid "Reverse order"
 msgstr "反向排序"
 
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31519"
-msgid "Empty widgets"
-msgstr "空小组件"
-
 #: /1080i/Includes_Weather_Radar.xml
 msgctxt "#31520"
 msgid "Cloudiness"
 msgstr "云量"
-
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31522"
-msgid "Hiding empty widgets may cause positioning issues after video playback."
-msgstr "隐藏空小组件可能会导致视频播放后界面布局错位。"
-
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31523"
-msgid "It is recommended to delete any unused widgets from your configuration instead of hiding them."
-msgstr "建议从配置中删除未使用的小组件，而非隐藏它们。"
-
-#: /1080i/Includes_SkinSettings.xml
-msgctxt "#31524"
-msgid "There is also an overhead refresh cost to performance associated with hiding empty widgets."
-msgstr "隐藏空小组件还会带来额外的刷新开销，影响性能。"
 
 #: /1080i/Includes_Weather_Radar.xml
 msgctxt "#31525"
@@ -2841,8 +2829,8 @@ msgstr "启用后，项目数量受限的小组件末尾会以“显示更多”
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31683"
-msgid "Select whether widgets with no items show a placeholder or are hidden. Hiding empty widgets can cause positioning issues and reduce performance."
-msgstr "选择无项目的小组件是显示占位符还是隐藏。隐藏空小组件可能导致定位问题并降低性能。"
+msgid "Show the option to customise the focused widget in the context menu."
+msgstr "在右键菜单中显示自定义聚焦小组件的选项。"
 
 #: /1080i/Includes_SkinSettings.xml
 msgctxt "#31684"
@@ -3766,6 +3754,11 @@ msgctxt "#31885"
 msgid "Change service"
 msgstr "更换服务"
 
+#: /1080i/Dialog_DialogProcessInfo.xml
+msgctxt "#31886"
+msgid "Audio decoder"
+msgstr "音频解码器"
+
 #: /1080i/Includes_Weather_Trend_UV.xml
 msgctxt "#31887"
 msgid "Very high"
@@ -4301,15 +4294,15 @@ msgstr "副标题行"
 
 #: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31997"
-msgid "Select the detail shown below the title in detailed text labels for movies: director or genre."
-msgstr "选择详细文本标签中电影标题下方显示的信息：导演或类型。"
+msgid "Select the detail shown below the title for movies: director or genre."
+msgstr "选择电影标题下方显示的信息：导演或类型。"
 
 #: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31998"
-msgid "Select the detail shown below the title in detailed text labels for TV shows: episodes or genre."
-msgstr "选择详细文本标签中电视剧标题下方显示的信息：集数或类型。"
+msgid "Select the detail shown below the title for TV shows: episodes or genre."
+msgstr "选择电视剧标题下方显示的信息：集数或类型。"
 
 #: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31999"
-msgid "Select the detail shown below the title in detailed text labels for seasons: episodes or genre."
-msgstr "选择详细文本标签中季标题下方显示的信息：集数或类型。"
+msgid "Select the detail shown below the title for seasons: episodes or genre."
+msgstr "选择季标题下方显示的信息：集数或类型。"
